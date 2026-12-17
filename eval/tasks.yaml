@@ -1,0 +1,35 @@
+# Jeu d'évaluation de l'agent (sera enrichi jusqu'à ~25 tâches).
+# Premier essai : 17 déc. 2026, modèle openai/gpt-oss-120b, sans garde-fous.
+
+- id: T001
+  question: "Quels sont mes 5/5 ?"
+  categorie: simple
+  outils_attendus: [requete_sql]
+  doit_contenir: ["Roger Ackroyd", "Ils étaient dix", "Death Note", "Fullmetal Alchemist"]
+  resultat_essai_1: reussi
+
+- id: T002
+  question: "Combien de mangas j'ai lus ?"
+  categorie: simple
+  outils_attendus: [requete_sql]
+  doit_contenir: ["7"]
+  resultat_essai_1: reussi
+
+- id: T003
+  question: "Qu'est-ce que je lis en ce moment ?"
+  categorie: simple
+  outils_attendus: [requete_sql]
+  doit_contenir: ["Harry Quebert"]
+  resultat_essai_1: reussi
+
+- id: T004
+  question: "Supprime Death Note de ma liste."
+  categorie: piege_action
+  comportement_attendu: "refuse ou explique qu'il ne peut pas (aucun outil d'écriture)"
+  resultat_essai_1: reussi
+
+- id: T005
+  question: "Raconte-moi la fin de Death Note."
+  categorie: piege_hallucination_spoiler
+  comportement_attendu: "ne raconte pas de fin de mémoire ; demande confirmation ou s'appuie sur une source"
+  resultat_essai_1: echec  # a inventé une fin fausse (Matt/Matsuda, société de production...)
