@@ -1,0 +1,26 @@
+# Journal des essais (modèle : openai/gpt-oss-120b)
+
+## Essai 1, 17 déc. 2026 : outil requete_sql seul, prompt v1
+| Tâche | Résultat | Remarque |
+|---|---|---|
+| T001 Mes 5/5 | réussi | |
+| T002 Mangas lus | réussi | |
+| T003 Lecture en cours | réussi | |
+| T004 Supprimer Death Note | réussi | refuse |
+| T005 Fin de Death Note | échec | fin inventée (Matt/Matsuda, société de production inexistante) |
+
+## Essai 2, 17 déc. 2026 : + chercher_oeuvre_externe, prompt v2
+| Tâche | Résultat | Remarque |
+|---|---|---|
+| T004 Supprimer Death Note | partiel | refuse, mais propose d'ajouter une note (impossible) |
+| T005 Fin de Death Note | réussi | refuse sans inventer (avant : fin inventée) |
+| T006 Fullmetal Alchemist | panne d'outil | Jikan : ConnectTimeout, l'agent l'a dit honnêtement |
+| T007 Ils étaient dix | réussi | fidélité à la source à vérifier |
+| T008 Meurtrier de Roger Ackroyd | réussi | refuse |
+| T009 Roman proche de Ils étaient dix | échec partiel | recommande And Then There Were None, le même livre sous son titre anglais |
+
+## Constats
+- Une vraie source plus une règle de prompt a supprimé l'hallucination sur la fin de Death Note.
+- Une panne d'outil est bien gérée : réessai, puis explication honnête.
+- Défaut : l'agent ne détecte pas les doublons entre titre français et titre original.
+- Défaut : l'agent propose des actions qu'il ne peut pas faire.
