@@ -1,3 +1,4 @@
+import re
 import sqlite3
 from pathlib import Path
 
@@ -55,23 +56,68 @@ def _couper(texte, limite=MAX_SYNOPSIS):
     return texte if len(texte) <= limite else texte[:limite].rstrip() + "…"
 
 
+URL_ANILIST = "https://graphql.anilist.co"
+REQUETE_ANILIST = """
+query ($recherche: String) {
+  Page(page: 1, perPage: 3) {
+    media(search: $recherche, type: MANGA) {
+      title { romaji english }
+      description(asHtml: false)
+      genres
+      averageScore
+      status
+      volumes
+      staff(perPage: 3) {
+        edges { role node { name { full } } }
+      }
+    }
+  }
+}
+"""
+
+
+def _nettoyer_description(texte):
+    """Retire les passages marqués « spoiler » par AniList et les balises HTML."""
+    texte = re.sub(r"~!.*?!~", "", texte or "", flags=re.S)
+    texte = re.sub(r"<[^>]+>", " ", texte)
+    return _couper(texte)
+
+
+def _auteurs_anilist(staff):
+    auteurs = []
+    for arete in staff or []:
+        nom = ((arete.get("node") or {}).get("name") or {}).get("full")
+        if nom:
+            auteurs.append(f"{nom} ({arete.get('role')})")
+    return auteurs
+
+
 async def _chercher_manga(client, titre):
-    reponse = await client.get(
-        "https://api.jikan.moe/v4/manga", params={"q": titre, "limit": 3}
+    reponse = await client.post(
+        URL_ANILIST,
+        json={"query": REQUETE_ANILIST, "variables": {"recherche": titre}},
     )
     reponse.raise_for_status()
+    donnees = reponse.json()
+    if donnees.get("errors"):
+        raise ValueError("Le service AniList a refusé la requête.")
+
+    page = (donnees.get("data") or {}).get("Page") or {}
     resultats = []
-    for m in reponse.json().get("data", []):
+    for m in page.get("media") or []:
+        titres = m.get("title") or {}
+        score = m.get("averageScore")
         resultats.append(
             {
-                "titre": m.get("title_english") or m.get("title"),
-                "titre_original": m.get("title"),
-                "auteurs": [a.get("name") for a in m.get("authors", [])],
-                "genres": [g.get("name") for g in m.get("genres", [])],
+                "titre": titres.get("english") or titres.get("romaji"),
+                "titre_original": titres.get("romaji"),
+                "auteurs": _auteurs_anilist((m.get("staff") or {}).get("edges")),
+                "genres": m.get("genres") or [],
                 "statut_publication": m.get("status"),
                 "volumes": m.get("volumes"),
-                "note_communaute": m.get("score"),
-                "synopsis": _couper(m.get("synopsis")) or "Pas de synopsis disponible.",
+                "note_communaute_sur_10": round(score / 10, 1) if score else None,
+                "synopsis": _nettoyer_description(m.get("description"))
+                or "Pas de synopsis disponible.",
             }
         )
     return resultats
