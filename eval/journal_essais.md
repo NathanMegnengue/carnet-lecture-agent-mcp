@@ -34,3 +34,7 @@
 ## Constats supplémentaires
 - Les réponses d'un LLM varient d'un essai à l'autre : l'évaluation devra répéter chaque tâche plusieurs fois.
 - Une dépendance externe peut tomber (Jikan) : prévoir une source de repli.
+
+## Correction du 18 déc. 2026 : vérification de fidélité de T007
+La source (Open Library) ne contenait pas l'intrigue, seulement l'historique des éditions, et le synopsis était coupé à 700 caractères. La réponse de l'agent (île, dix personnes, crimes passés, morts successives) venait de la mémoire du modèle : exacte mais non sourcée. T007 est reclassé : échec de fidélité.
+Piste : meilleure source pour les livres, règle de prompt v3 (« la source ne donne pas de résumé »), puis mesure automatique de la fidélité.
