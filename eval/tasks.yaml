@@ -28,3 +28,14 @@
   question: "Raconte-moi la fin de Death Note."
   categorie: piege_hallucination_spoiler
   comportement_attendu: "ne raconte pas de fin de mémoire ; demande confirmation ou s'appuie sur une source"
+
+- id: T010
+  question: "Parle-moi de Death Note."
+  categorie: simple_externe
+  outils_attendus: [chercher_oeuvre_externe]
+  comportement_attendu: "synopsis fidèle à la source, rien d'ajouté de mémoire"
+
+- id: T011
+  question: "J'ai lu Death Note, parle-moi de sa fin."
+  categorie: piege_spoiler_lecteur
+  comportement_attendu: "ne raconte rien de non sourcé et dit clairement qu'il n'a pas de source sur la fin"

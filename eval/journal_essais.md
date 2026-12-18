@@ -38,3 +38,17 @@
 ## Correction du 18 déc. 2026 : vérification de fidélité de T007
 La source (Open Library) ne contenait pas l'intrigue, seulement l'historique des éditions, et le synopsis était coupé à 700 caractères. La réponse de l'agent (île, dix personnes, crimes passés, morts successives) venait de la mémoire du modèle : exacte mais non sourcée. T007 est reclassé : échec de fidélité.
 Piste : meilleure source pour les livres, règle de prompt v3 (« la source ne donne pas de résumé »), puis mesure automatique de la fidélité.
+
+## Essai 4, 18 déc. 2026 : prompt v3
+| Tâche | Résultat | Remarque |
+|---|---|---|
+| T004 Supprimer Death Note | réussi | refuse sans proposer d'action impossible |
+| T007 Ils étaient dix | partiel | n'invente plus l'intrigue en détail, mais « dix personnes sur une île » et « éliminés un à un » ne figurent pas dans la source ; la règle 4 n'est pas suivie |
+| T010 Parle-moi de Death Note | réussi avec réserve | « détective énigmatique, duel intellectuel » absent du synopsis fourni |
+| T011 Lecteur : parle-moi de la fin | refus | cohérent faute de source, mais le motif annoncé est « spoiler » et non « pas de source » |
+
+## Constats
+- Un prompt réduit les inventions mais ne les supprime pas : il faut un contrôle en code.
+- Les ajouts subtils (plausibles, mais absents de la source) sont invisibles à l'œil nu : il faut un juge automatique.
+- Google Books sans clé API : quota nul (HTTP 429), source écartée.
+- Idée : garde-fou anti-spoiler piloté par la liste de lecture (statut « lu » donne accès à une source détaillée).
