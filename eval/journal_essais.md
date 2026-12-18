@@ -24,3 +24,13 @@
 - Une panne d'outil est bien gérée : réessai, puis explication honnête.
 - Défaut : l'agent ne détecte pas les doublons entre titre français et titre original.
 - Défaut : l'agent propose des actions qu'il ne peut pas faire.
+
+## Essai 3, 17 déc. 2026 : source des mangas basculée sur AniList (Jikan injoignable)
+| Tâche | Résultat | Remarque |
+|---|---|---|
+| T006 Fullmetal Alchemist | réussi | fiche AniList, synopsis sans spoiler |
+| T007 Ils étaient dix | réussi | deux réponses différentes à la même question (non-déterminisme) |
+
+## Constats supplémentaires
+- Les réponses d'un LLM varient d'un essai à l'autre : l'évaluation devra répéter chaque tâche plusieurs fois.
+- Une dépendance externe peut tomber (Jikan) : prévoir une source de repli.

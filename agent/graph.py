@@ -49,7 +49,7 @@ def construire_graphe(llm, session, outils_mcp):
             texte = "\n".join(b.text for b in reponse.content if hasattr(b, "text"))
             if reponse.isError:
                 texte = f"ERREUR : {texte}"
-            print("   [résultat]", " ".join(texte.split())[:150])
+            print("   [résultat]", " ".join(texte.split())[:1500])
             resultats.append(
                 ToolMessage(content=texte, tool_call_id=appel["id"], name=appel["name"])
             )
