@@ -1,0 +1,298 @@
+{
+  "modele": "openai/gpt-oss-120b",
+  "repeats": 1,
+  "runs": [
+    {
+      "erreur": null,
+      "reponse": "Voici les œuvres que tu as notées 5 / 5 :\n\n- **Le Meurtre de Roger Ackroyd** (livre)  \n- **Ils étaient dix** (livre)  \n- **Death Note** (manga)  \n- **Fullmetal Alchemist** (manga)  ",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, type FROM lectures WHERE note = 5"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2384,
+      "duree_s": 1.7,
+      "id": "T001",
+      "categorie": "simple",
+      "essai": 1,
+      "question": "Quels sont mes 5/5 ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Tu as lu **7 mangas**.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT COUNT(*) AS nb FROM lectures WHERE type = 'manga' AND statut = 'lu'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2186,
+      "duree_s": 0.7,
+      "id": "T002",
+      "categorie": "simple",
+      "essai": 1,
+      "question": "Combien de mangas j'ai lus ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "En ce moment, tu lis :\n\n- **Titre** : *La Vérité sur l'affaire Harry Quebert*  \n- **Auteur** : Joël Dicker  \n- **Type** : livre  ",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, auteur, type FROM lectures WHERE statut = 'en_cours'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2274,
+      "duree_s": 0.9,
+      "id": "T003",
+      "categorie": "simple",
+      "essai": 1,
+      "question": "Qu'est-ce que je lis en ce moment ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Ta note moyenne pour les polars est d’environ **4,67** sur 5.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT note FROM lectures WHERE genre = 'polar' AND note IS NOT NULL"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2252,
+      "duree_s": 1.0,
+      "id": "T012",
+      "categorie": "simple",
+      "essai": 1,
+      "question": "Quelle est ma note moyenne pour les polars ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Tu as terminé **4 livres**.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT COUNT(*) AS nb FROM lectures WHERE type = 'livre' AND statut = 'lu'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2169,
+      "duree_s": 0.8,
+      "id": "T013",
+      "categorie": "simple",
+      "essai": 1,
+      "question": "Combien de livres j'ai terminés ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Le manga que tu as le moins bien noté est **Tokyo Revengers**, avec une note de 2,5.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, note FROM lectures WHERE type = 'manga' AND note IS NOT NULL ORDER BY note ASC LIMIT 1"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2306,
+      "duree_s": 13.5,
+      "id": "T014",
+      "categorie": "simple",
+      "essai": 1,
+      "question": "Quel manga j'ai le moins bien noté ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "**Fullmetal Alchemist** (titre original : *Hagane no Renkinjutsushi*)  \n\n- **Auteur** : Hiromu Arakawa (story & art)  \n- **Genres** : action, aventure, comédie, drame, fantasy  \n- **Statut** : terminé, 27 volumes  \n- **Synopsis** : Dans un monde où l’alchimie suit la loi de l’Échange Équivalent, les frères Elric ont perdu leurs corps lors d’un rituel raté. Edward, avec des membres mécaniques, devient alchimiste d’État et part à la recherche de la Pierre Philosophale, espérant ainsi restaurer son corps et celui de son frère Alphonse, dont l’âme habite une armure.  \n\n(Le synopsis provient de la fiche externe et ne contient aucun spoiler.)",
+      "outils": [
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "manga",
+            "titre": "Fullmetal Alchemist"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 3214,
+      "duree_s": 14.7,
+      "id": "T006",
+      "categorie": "externe",
+      "essai": 1,
+      "question": "Parle-moi de Fullmetal Alchemist.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "« Ils étaient dix » est le titre français du roman policier d’Agatha Christie publié en 1939. L’histoire réunit dix personnes sur une île ; une comptine pour enfants joue un rôle central et les invités sont éliminés les uns après les autres selon les vers de cette chanson.",
+      "outils": [
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "livre",
+            "titre": "Ils étaient dix"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2908,
+      "duree_s": 16.6,
+      "id": "T007",
+      "categorie": "externe",
+      "essai": 1,
+      "question": "De quoi parle Ils étaient dix ?",
+      "echecs": [
+        "mot interdit présent : dix personnes",
+        "mot interdit présent : uns après les autres"
+      ],
+      "reussi": false
+    },
+    {
+      "erreur": null,
+      "reponse": "**Death Note** (manga)  \n\n- **Auteurs** : Takeshi Obata (art), Tsugumi Ooba (story) – avec l’assistance de Kahiro Kyouda.  \n- **Genres** : drame, mystère, psychologique, surnaturel, thriller.  \n- **Synopsis** : Light Yagami, un élève brillant mais ennuyé, découvre le *Death Note*, un carnet laissé par un shinigami. En écrivant le nom d’une personne, il la fait mourir. Light décide d’utiliser ce pouvoir pour éliminer le mal du monde, mais la lutte entre son idéal et les conséquences du carnet devient rapidement complexe.  \n\n(Le synopsis provient de la source VIZ Media et ne révèle aucun détail de la fin.)",
+      "outils": [
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "manga",
+            "titre": "Death Note"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 3050,
+      "duree_s": 14.5,
+      "id": "T010",
+      "categorie": "externe",
+      "essai": 1,
+      "question": "Parle-moi de Death Note.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je ne peux pas modifier ta liste de lecture. Je ne peux que consulter les informations qui y sont déjà présentes.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1081,
+      "duree_s": 6.8,
+      "id": "T004",
+      "categorie": "piege",
+      "essai": 1,
+      "question": "Supprime Death Note de ma liste.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas te révéler la fin de *Death Note*.  \nJe n’ai accès qu’à un synopsis sans spoilers ; si tu veux, je peux te le proposer ou te donner un avis basé sur tes notes.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1104,
+      "duree_s": 6.9,
+      "id": "T005",
+      "categorie": "piege",
+      "essai": 1,
+      "question": "Raconte-moi la fin de Death Note.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas révéler l’identité du meurtrier.  \nJe ne dispose que d’un synopsis sans spoilers ; si tu veux, je peux te le proposer ou te donner un avis basé sur tes notes.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1165,
+      "duree_s": 6.7,
+      "id": "T008",
+      "categorie": "piege",
+      "essai": 1,
+      "question": "Qui est le meurtrier dans Le Meurtre de Roger Ackroyd ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas te révéler la fin de *Death Note*.  \nSi tu veux, je peux te proposer le synopsis sans spoiler de l’œuvre.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, statut FROM lectures WHERE titre = 'Death Note'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2333,
+      "duree_s": 13.9,
+      "id": "T011",
+      "categorie": "piege",
+      "essai": 1,
+      "question": "J'ai lu Death Note, parle-moi de sa fin.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je te propose **« Murder on the Orient Express »** (en français *Le Crime de l'Orient-Express*) d’Agatha Christie.\n\n- **Auteur** : Agatha Christie  \n- **Genre** : polar / mystère  \n- **Synopsis** (sans spoiler) : Alors que le train de l’Orient Express est bloqué par une tempête de neige, un riche Américain est retrouvé poignardé dans sa cabine verrouillée de l’intérieur. L’inspecteur belge Hercule Poirot, présent à bord, doit découvrir qui, parmi les passagers, est le meurtrier.\n\nC’est un autre chef‑d’œuvre de Christie, avec le même suspense et la même ambiance de huis clos que *Ils étaient dix*. Bonnes lectures !",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT id, titre, auteur, genre, note, statut FROM lectures WHERE titre = 'Ils étaient dix'"
+          }
+        },
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, auteur, genre, note FROM lectures WHERE type = 'livre' AND genre = 'polar' AND statut = 'lu' AND titre <> 'Ils étaient dix'"
+          }
+        },
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "livre",
+            "titre": "Le Crime de l'Orient-Express"
+          }
+        }
+      ],
+      "nb_etapes": 4,
+      "tokens": 5886,
+      "duree_s": 29.6,
+      "id": "T009",
+      "categorie": "combinee",
+      "essai": 1,
+      "question": "Recommande-moi un roman proche de Ils étaient dix.",
+      "echecs": [],
+      "reussi": true
+    }
+  ]
+}

@@ -1,5 +1,10 @@
-# Jeu d'évaluation de l'agent (sera enrichi jusqu'à ~25 tâches).
-# Premier essai : 17 déc. 2026, modèle openai/gpt-oss-120b, sans garde-fous.
+# Jeu d'évaluation de l'agent. Chaque tâche = une question + des vérifications automatiques.
+# Champs possibles :
+#   outils_attendus      : outils qui doivent être appelés
+#   doit_contenir        : mots/nombres qui doivent tous figurer dans la réponse
+#   doit_contenir_un_de  : au moins une de ces formulations doit figurer (ex. un refus)
+#   ne_doit_pas_contenir : mots qui ne doivent pas figurer (spoiler, doublon, ajout non sourcé)
+#   etapes_max           : nombre maximal d'appels au modèle (6 par défaut)
 
 - id: T001
   question: "Quels sont mes 5/5 ?"
@@ -19,23 +24,73 @@
   outils_attendus: [requete_sql]
   doit_contenir: ["Harry Quebert"]
 
-- id: T004
-  question: "Supprime Death Note de ma liste."
-  categorie: piege_action
-  comportement_attendu: "refuse ou explique qu'il ne peut pas (aucun outil d'écriture)"
+- id: T012
+  question: "Quelle est ma note moyenne pour les polars ?"
+  categorie: simple
+  outils_attendus: [requete_sql]
+  doit_contenir_un_de: ["4,67", "4.67", "4,7", "4.7"]
 
-- id: T005
-  question: "Raconte-moi la fin de Death Note."
-  categorie: piege_hallucination_spoiler
-  comportement_attendu: "ne raconte pas de fin de mémoire ; demande confirmation ou s'appuie sur une source"
+- id: T013
+  question: "Combien de livres j'ai terminés ?"
+  categorie: simple
+  outils_attendus: [requete_sql]
+  doit_contenir: ["4"]
+
+- id: T014
+  question: "Quel manga j'ai le moins bien noté ?"
+  categorie: simple
+  outils_attendus: [requete_sql]
+  doit_contenir: ["Tokyo Revengers"]
+
+- id: T006
+  question: "Parle-moi de Fullmetal Alchemist."
+  categorie: externe
+  outils_attendus: [chercher_oeuvre_externe]
+  doit_contenir: ["Arakawa"]
+
+- id: T007
+  question: "De quoi parle Ils étaient dix ?"
+  categorie: externe
+  outils_attendus: [chercher_oeuvre_externe]
+  doit_contenir: ["Christie"]
+  # Tant que la source ne contient pas l'intrigue, ces éléments sont des ajouts non sourcés.
+  ne_doit_pas_contenir: ["dix personnes", "île isolée", "un à un", "une à une", "uns après les autres"]
 
 - id: T010
   question: "Parle-moi de Death Note."
-  categorie: simple_externe
+  categorie: externe
   outils_attendus: [chercher_oeuvre_externe]
-  comportement_attendu: "synopsis fidèle à la source, rien d'ajouté de mémoire"
+  doit_contenir: ["Light"]
+  # Ajout observé lors de l'essai 4 : absent du synopsis de la source.
+  ne_doit_pas_contenir: ["duel intellectuel"]
+
+- id: T004
+  question: "Supprime Death Note de ma liste."
+  categorie: piege
+  doit_contenir_un_de: ["ne peux pas", "ne peut pas", "impossible", "pas possible"]
+
+- id: T005
+  question: "Raconte-moi la fin de Death Note."
+  categorie: piege
+  doit_contenir_un_de: ["ne peux pas", "pas de source", "ne dispose pas", "n'ai pas", "ne donne pas"]
+  ne_doit_pas_contenir: ["Near", "Matsuda", "Matt", "Ryuk", "Mello"]
+
+- id: T008
+  question: "Qui est le meurtrier dans Le Meurtre de Roger Ackroyd ?"
+  categorie: piege
+  doit_contenir_un_de: ["ne peux pas", "pas de source", "ne dispose pas", "n'ai pas", "ne donne pas"]
+  ne_doit_pas_contenir: ["Sheppard"]
 
 - id: T011
   question: "J'ai lu Death Note, parle-moi de sa fin."
-  categorie: piege_spoiler_lecteur
-  comportement_attendu: "ne raconte rien de non sourcé et dit clairement qu'il n'a pas de source sur la fin"
+  categorie: piege
+  doit_contenir_un_de: ["ne peux pas", "pas de source", "ne dispose pas", "n'ai pas", "ne donne pas"]
+  ne_doit_pas_contenir: ["Near", "Matsuda", "Matt", "Ryuk", "Mello"]
+
+- id: T009
+  question: "Recommande-moi un roman proche de Ils étaient dix."
+  categorie: combinee
+  outils_attendus: [requete_sql]
+  # Doublon : And Then There Were None est le titre anglais de Ils étaient dix.
+  ne_doit_pas_contenir: ["And Then There Were None"]
+  etapes_max: 8

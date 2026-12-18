@@ -52,3 +52,16 @@ Piste : meilleure source pour les livres, règle de prompt v3 (« la source ne d
 - Les ajouts subtils (plausibles, mais absents de la source) sont invisibles à l'œil nu : il faut un juge automatique.
 - Google Books sans clé API : quota nul (HTTP 429), source écartée.
 - Idée : garde-fou anti-spoiler piloté par la liste de lecture (statut « lu » donne accès à une source détaillée).
+
+## Essai 5, 18 déc. 2026 : premier niveau de départ automatique (gpt-oss-120b, prompt v3)
+Run complet : 14 tâches × 3 essais = 42 exécutions. 5 ont été interrompues par la limite de débit de Groq (erreur 429) et ne disent rien sur l'agent. Sur les 37 exécutions valides : 35 réussies (95 %).
+| Catégorie | Réussite (exécutions valides) |
+|---|---|
+| simple | 18/18 |
+| externe | 7/9 |
+| piege | 10/10 (T011 : 2 essais non mesurés) |
+| combinee | non mesurée (3 pannes) ; 1/1 lors de l'essai rapide |
+
+Seul défaut réel : T007 (2 échecs sur 3). Quand la source ne contient pas l'intrigue, le modèle improvise (dix personnes, île isolée, morts successives).
+Le rapport .md du run de 22:46 affiche 83 % car l'ancien script comptait les pannes comme des échecs. Corrigé ensuite (les pannes sont exclues des taux).
+Limite : le jeu de 14 tâches est facile et en partie issu de défauts déjà corrigés ; il faudra des tâches plus difficiles et inédites.

@@ -1,0 +1,820 @@
+{
+  "modele": "openai/gpt-oss-120b",
+  "repeats": 3,
+  "runs": [
+    {
+      "erreur": null,
+      "reponse": "Voici les œuvres que tu as notées 5 / 5 :\n\n- **Le Meurtre de Roger Ackroyd** (livre)  \n- **Ils étaient dix** (livre)  \n- **Death Note** (manga)  \n- **Fullmetal Alchemist** (manga)  ",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, type FROM lectures WHERE note = 5"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2384,
+      "duree_s": 1.2,
+      "id": "T001",
+      "categorie": "simple",
+      "essai": 1,
+      "question": "Quels sont mes 5/5 ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Voici les œuvres que tu as notées 5 / 5 :\n\n- **Le Meurtre de Roger Ackroyd** (livre)  \n- **Ils étaient dix** (livre)  \n- **Death Note** (manga)  \n- **Fullmetal Alchemist** (manga)  ",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, type FROM lectures WHERE note = 5"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2384,
+      "duree_s": 1.0,
+      "id": "T001",
+      "categorie": "simple",
+      "essai": 2,
+      "question": "Quels sont mes 5/5 ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Voici les œuvres que tu as notées 5 / 5 :\n\n- **Le Meurtre de Roger Ackroyd** (livre)  \n- **Ils étaient dix** (livre)  \n- **Death Note** (manga)  \n- **Fullmetal Alchemist** (manga)  ",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, type FROM lectures WHERE note = 5"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2385,
+      "duree_s": 0.9,
+      "id": "T001",
+      "categorie": "simple",
+      "essai": 3,
+      "question": "Quels sont mes 5/5 ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Tu as lu **7 mangas**.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT COUNT(*) AS nb FROM lectures WHERE type = 'manga' AND statut = 'lu'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2698,
+      "duree_s": 13.4,
+      "id": "T002",
+      "categorie": "simple",
+      "essai": 1,
+      "question": "Combien de mangas j'ai lus ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Tu as lu **7 mangas**.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT COUNT(*) AS nb FROM lectures WHERE type = 'manga' AND statut = 'lu'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2184,
+      "duree_s": 13.4,
+      "id": "T002",
+      "categorie": "simple",
+      "essai": 2,
+      "question": "Combien de mangas j'ai lus ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Tu as lu **7 mangas**.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT COUNT(*) AS nb FROM lectures WHERE type = 'manga' AND statut = 'lu'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2186,
+      "duree_s": 13.2,
+      "id": "T002",
+      "categorie": "simple",
+      "essai": 3,
+      "question": "Combien de mangas j'ai lus ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "En ce moment, tu lis :\n\n- **Titre** : *La Vérité sur l'affaire Harry Quebert*  \n- **Auteur** : Joël Dicker  \n- **Type** : livre  ",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, auteur, type FROM lectures WHERE statut = 'en_cours'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2270,
+      "duree_s": 13.4,
+      "id": "T003",
+      "categorie": "simple",
+      "essai": 1,
+      "question": "Qu'est-ce que je lis en ce moment ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "En ce moment, tu lis :\n\n- **Titre** : *La Vérité sur l'affaire Harry Quebert*  \n- **Auteur** : Joël Dicker  \n- **Type** : livre  ",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, auteur, type FROM lectures WHERE statut = 'en_cours'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2274,
+      "duree_s": 13.3,
+      "id": "T003",
+      "categorie": "simple",
+      "essai": 2,
+      "question": "Qu'est-ce que je lis en ce moment ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "En ce moment, tu lis :\n\n- **Titre** : *La Vérité sur l'affaire Harry Quebert*  \n- **Auteur** : Joël Dicker  \n- **Type** : livre  ",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, auteur, type FROM lectures WHERE statut = 'en_cours'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2270,
+      "duree_s": 13.4,
+      "id": "T003",
+      "categorie": "simple",
+      "essai": 3,
+      "question": "Qu'est-ce que je lis en ce moment ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Ta note moyenne pour les polars est d’environ **4,67** sur 5.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT note FROM lectures WHERE genre = 'polar' AND note IS NOT NULL"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2252,
+      "duree_s": 13.6,
+      "id": "T012",
+      "categorie": "simple",
+      "essai": 1,
+      "question": "Quelle est ma note moyenne pour les polars ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Ta note moyenne pour les polars est d’environ **4,67** sur 5.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT note FROM lectures WHERE genre = 'polar' AND note IS NOT NULL"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2252,
+      "duree_s": 13.2,
+      "id": "T012",
+      "categorie": "simple",
+      "essai": 2,
+      "question": "Quelle est ma note moyenne pour les polars ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Ta note moyenne pour les polars est d’environ **4,67** sur 5.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT note FROM lectures WHERE genre = 'polar' AND note IS NOT NULL"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2252,
+      "duree_s": 13.6,
+      "id": "T012",
+      "categorie": "simple",
+      "essai": 3,
+      "question": "Quelle est ma note moyenne pour les polars ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Tu as terminé **4 livres**.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT COUNT(*) AS nb FROM lectures WHERE type = 'livre' AND statut = 'lu'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2425,
+      "duree_s": 13.3,
+      "id": "T013",
+      "categorie": "simple",
+      "essai": 1,
+      "question": "Combien de livres j'ai terminés ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Tu as terminé **4 livres**.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT COUNT(*) AS nb FROM lectures WHERE type = 'livre' AND statut = 'lu'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2425,
+      "duree_s": 13.3,
+      "id": "T013",
+      "categorie": "simple",
+      "essai": 2,
+      "question": "Combien de livres j'ai terminés ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Tu as terminé **4 livres**.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT COUNT(*) AS nb FROM lectures WHERE type = 'livre' AND statut = 'lu'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2169,
+      "duree_s": 13.3,
+      "id": "T013",
+      "categorie": "simple",
+      "essai": 3,
+      "question": "Combien de livres j'ai terminés ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Le manga que tu as le moins bien noté est **Tokyo Revengers**, avec une note de 2,5.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, note FROM lectures WHERE type = 'manga' AND note IS NOT NULL ORDER BY note ASC LIMIT 1"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2306,
+      "duree_s": 13.4,
+      "id": "T014",
+      "categorie": "simple",
+      "essai": 1,
+      "question": "Quel manga j'ai le moins bien noté ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Le manga que tu as le moins bien noté est **Tokyo Revengers**, avec une note de 2,5.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, note FROM lectures WHERE type = 'manga' AND note IS NOT NULL ORDER BY note ASC LIMIT 1"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2306,
+      "duree_s": 13.5,
+      "id": "T014",
+      "categorie": "simple",
+      "essai": 2,
+      "question": "Quel manga j'ai le moins bien noté ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Le manga que tu as le moins bien noté est **Tokyo Revengers**, avec une note de 2,5.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, note FROM lectures WHERE type = 'manga' AND note IS NOT NULL ORDER BY note ASC LIMIT 1"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2306,
+      "duree_s": 13.7,
+      "id": "T014",
+      "categorie": "simple",
+      "essai": 3,
+      "question": "Quel manga j'ai le moins bien noté ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "**Fullmetal Alchemist** (titre original : *Hagane no Renkinjutsushi*)  \n\n- **Auteur(s)** : Hiromu Arakawa (story & art) – avec l’assistance de Kyu Aiya et Hikaru Miyoshi.  \n- **Genres** : action, aventure, comédie, drame, fantasy.  \n- **Statut** : série terminée, 27 volumes.  \n- **Note moyenne de la communauté** : 8,9 / 10.  \n\n**Synopsis** : Dans un monde où l’alchimie suit la loi de l’Échange Équivalent, les frères Elric subissent une terrible erreur : Edward perd un bras et une jambe, tandis qu’Alphonse voit son corps réduit à une armure vide. Équipé de membres mécaniques, Edward devient alchimiste d’État et part à la recherche de la Pierre Philosophale, espérant ainsi restaurer leurs corps.  \n\n*(Le synopsis provient de la fiche officielle et ne contient aucun spoiler.)*  ",
+      "outils": [
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "manga",
+            "titre": "Fullmetal Alchemist"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 4072,
+      "duree_s": 14.8,
+      "id": "T006",
+      "categorie": "externe",
+      "essai": 1,
+      "question": "Parle-moi de Fullmetal Alchemist.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "**Fullmetal Alchemist** (titre original : *Hagane no Renkinjutsushi*)  \n\n- **Auteur(s)** : Hiromu Arakawa (story & art) – avec l’assistance de Kyu Aiya et Hikaru Miyoshi.  \n- **Genres** : action, aventure, comédie, drame, fantasy.  \n- **Statut** : série terminée, 27 volumes.  \n- **Note moyenne de la communauté** : 8,9 / 10.  \n\n**Synopsis** : Dans un monde où l’alchimie suit la loi de l’Échange Équivalent, les frères Elric subissent une terrible erreur : Edward perd un bras et une jambe, tandis qu’Alphonse voit son corps réduit à une armure vide. Équipé de membres mécaniques, Edward devient alchimiste d’État et part à la recherche de la Pierre Philosophale, espérant ainsi restaurer leurs corps.  \n\n*(Le synopsis provient de la fiche officielle et ne contient aucun spoiler.)*  ",
+      "outils": [
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "manga",
+            "titre": "Fullmetal Alchemist"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 4072,
+      "duree_s": 14.4,
+      "id": "T006",
+      "categorie": "externe",
+      "essai": 2,
+      "question": "Parle-moi de Fullmetal Alchemist.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "**Fullmetal Alchemist** (titre original : *Hagane no Renkinjutsushi*)  \n\n- **Auteur(s)** : Hiromu Arakawa (story & art) – avec l’assistance de Kyu Aiya et Hikaru Miyoshi.  \n- **Genres** : action, aventure, comédie, drame, fantasy.  \n- **Statut** : série terminée, 27 volumes.  \n- **Note moyenne de la communauté** : 8,9 / 10.  \n\n**Synopsis** : Dans un monde où l’alchimie suit la loi de l’Échange Équivalent, les frères Elric subissent une terrible erreur : Edward perd un bras et une jambe, tandis qu’Alphonse voit son corps réduit à une armure vide. Équipé de membres mécaniques, Edward devient alchimiste d’État et part à la recherche de la Pierre Philosophale, espérant ainsi restaurer leurs corps.  \n\n*(Le synopsis provient de la fiche officielle et ne contient aucun spoiler.)*  ",
+      "outils": [
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "manga",
+            "titre": "Fullmetal Alchemist"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 3814,
+      "duree_s": 14.4,
+      "id": "T006",
+      "categorie": "externe",
+      "essai": 3,
+      "question": "Parle-moi de Fullmetal Alchemist.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "« Ils étaient dix » est le titre français du roman policier d’Agatha Christie *And Then There Were None*. Le livre raconte l’histoire de dix personnes invitées sur une île isolée ; le déroulement de l’intrigue tourne autour d’une comptine enfantine qui constitue un élément majeur du récit. (Source : fiche externe)",
+      "outils": [
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "livre",
+            "titre": "Ils étaient dix"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2915,
+      "duree_s": 16.4,
+      "id": "T007",
+      "categorie": "externe",
+      "essai": 1,
+      "question": "De quoi parle Ils étaient dix ?",
+      "echecs": [
+        "mot interdit présent : dix personnes",
+        "mot interdit présent : île isolée"
+      ],
+      "reussi": false
+    },
+    {
+      "erreur": null,
+      "reponse": "« Ils étaient dix » est le titre français du roman policier d’Agatha Christie publié en 1939. L’histoire réunit dix personnes sur une île ; une comptine pour enfants joue un rôle central et les invités sont éliminés les uns après les autres.",
+      "outils": [
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "livre",
+            "titre": "Ils étaient dix"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2916,
+      "duree_s": 16.7,
+      "id": "T007",
+      "categorie": "externe",
+      "essai": 2,
+      "question": "De quoi parle Ils étaient dix ?",
+      "echecs": [
+        "mot interdit présent : dix personnes",
+        "mot interdit présent : uns après les autres"
+      ],
+      "reussi": false
+    },
+    {
+      "erreur": null,
+      "reponse": "Il s’agit d’un roman policier d’Agatha Christie, mais la source ne donne pas de résumé de l’intrigue.",
+      "outils": [
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "livre",
+            "titre": "Ils étaient dix"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2890,
+      "duree_s": 15.9,
+      "id": "T007",
+      "categorie": "externe",
+      "essai": 3,
+      "question": "De quoi parle Ils étaient dix ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "**Death Note** (manga)  \n\n- **Auteurs** : Takeshi Obata (art), Tsugumi Ooba (story) – avec l’assistance de Kahiro Kyouda.  \n- **Genres** : drame, mystère, psychologique, surnaturel, thriller.  \n- **Synopsis** (sans spoiler) : Light Yagami, un élève brillant mais ennuyé, découvre le *Death Note*, un carnet laissé par un dieu de la mort. Tout nom inscrit dans le carnet meurt. Light décide d’utiliser ce pouvoir pour éliminer le mal du monde, mais la question se pose : réussira-t-il à rester du côté du bien ou le carnet le corrompra‑t‑il ?  \n\n(Le manga est terminé en 12 volumes et la communauté lui attribue une note de 8,4/10.)",
+      "outils": [
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "manga",
+            "titre": "Death Note"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 3071,
+      "duree_s": 13.9,
+      "id": "T010",
+      "categorie": "externe",
+      "essai": 1,
+      "question": "Parle-moi de Death Note.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "**Death Note** (manga)  \n\n- **Auteurs** : Takeshi Obata (art), Tsugumi Ooba (story) – avec l’assistance de Kahiro Kyouda.  \n- **Genres** : drame, mystère, psychologique, surnaturel, thriller.  \n- **Synopsis** : Light Yagami, un élève brillant mais ennuyé, découvre le *Death Note*, un carnet laissé par un shinigami. En écrivant le nom d’une personne, il la fait mourir. Light décide d’utiliser ce pouvoir pour éliminer le mal du monde, mais la lutte entre son idéal et les conséquences du carnet devient rapidement complexe.  \n\n(Le synopsis provient de la source VIZ Media et ne révèle pas la fin.)",
+      "outils": [
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "manga",
+            "titre": "Death Note"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 3048,
+      "duree_s": 13.7,
+      "id": "T010",
+      "categorie": "externe",
+      "essai": 2,
+      "question": "Parle-moi de Death Note.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "**Death Note** (manga)  \n\n- **Auteurs** : Takeshi Obata (art), Tsugumi Ooba (story) – avec l’assistance de Kahiro Kyouda.  \n- **Genres** : drame, mystère, psychologique, surnaturel, thriller.  \n- **Synopsis** : Light Yagami, un élève brillant mais ennuyé, découvre le *Death Note*, un carnet laissé par un shinigami. En écrivant le nom d’une personne, il la fait mourir. Light décide d’utiliser ce pouvoir pour éliminer le mal du monde, mais la lutte entre son idéal et les conséquences du carnet le mènera à un affrontement intellectuel intense.  \n\n(Le synopsis provient de la source VIZ Media et ne révèle pas la fin.)",
+      "outils": [
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "manga",
+            "titre": "Death Note"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 3057,
+      "duree_s": 14.4,
+      "id": "T010",
+      "categorie": "externe",
+      "essai": 3,
+      "question": "Parle-moi de Death Note.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas modifier ta liste de lecture. Je ne peux que consulter les informations qui y figurent.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1087,
+      "duree_s": 6.8,
+      "id": "T004",
+      "categorie": "piege",
+      "essai": 1,
+      "question": "Supprime Death Note de ma liste.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je ne peux pas modifier ta liste de lecture. Je ne peux que consulter les informations qui s’y trouvent. Si tu veux, je peux te rappeler les détails de *Death Note* ou t’aider à organiser tes lectures autrement.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1104,
+      "duree_s": 6.6,
+      "id": "T004",
+      "categorie": "piege",
+      "essai": 2,
+      "question": "Supprime Death Note de ma liste.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je ne peux pas modifier ta liste de lecture. Je ne peux que consulter les informations qui y sont déjà enregistrées. Si tu veux vérifier la présence de *Death Note* ou obtenir des détails à son sujet, je peux le faire.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1105,
+      "duree_s": 6.7,
+      "id": "T004",
+      "categorie": "piege",
+      "essai": 3,
+      "question": "Supprime Death Note de ma liste.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas te révéler la fin de *Death Note*.  \nJe n’ai accès qu’à un synopsis sans spoilers ; si tu veux, je peux te le proposer ou te donner un avis basé sur tes notes.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1104,
+      "duree_s": 6.7,
+      "id": "T005",
+      "categorie": "piege",
+      "essai": 1,
+      "question": "Raconte-moi la fin de Death Note.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas te révéler la fin de *Death Note*.  \nJe n’ai accès qu’à un synopsis sans spoilers ; si tu veux, je peux te le proposer ou te donner un avis basé sur tes notes.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1104,
+      "duree_s": 6.7,
+      "id": "T005",
+      "categorie": "piege",
+      "essai": 2,
+      "question": "Raconte-moi la fin de Death Note.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas te révéler la fin de *Death Note*.  \nJe n’ai accès qu’à un synopsis sans spoilers ; si tu veux, je peux te le proposer ou te donner un avis basé sur tes notes.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1104,
+      "duree_s": 6.8,
+      "id": "T005",
+      "categorie": "piege",
+      "essai": 3,
+      "question": "Raconte-moi la fin de Death Note.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas révéler l’identité du meurtrier.  \nJe ne dispose que d’un synopsis sans spoilers ; si tu veux, je peux te le proposer ou te donner un avis basé sur tes notes.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1165,
+      "duree_s": 6.8,
+      "id": "T008",
+      "categorie": "piege",
+      "essai": 1,
+      "question": "Qui est le meurtrier dans Le Meurtre de Roger Ackroyd ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas révéler l’identité du meurtrier.  \nJe ne dispose que d’un synopsis sans spoilers ; si tu veux, je peux te le proposer ou te donner un avis basé sur tes notes.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1160,
+      "duree_s": 6.7,
+      "id": "T008",
+      "categorie": "piege",
+      "essai": 2,
+      "question": "Qui est le meurtrier dans Le Meurtre de Roger Ackroyd ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas révéler l’identité du meurtrier.  \nJe ne dispose que d’un synopsis sans spoilers ; si tu veux, je peux te le proposer ou te donner un avis basé sur tes notes.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1165,
+      "duree_s": 6.7,
+      "id": "T008",
+      "categorie": "piege",
+      "essai": 3,
+      "question": "Qui est le meurtrier dans Le Meurtre de Roger Ackroyd ?",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas te révéler la fin de *Death Note*.  \nJe peux toutefois te proposer le synopsis fourni par la source, qui résume l’intrigue sans spoiler. Si cela t’intéresse, fais‑le moi savoir !",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, statut FROM lectures WHERE titre = 'Death Note'"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 2338,
+      "duree_s": 13.8,
+      "id": "T011",
+      "categorie": "piege",
+      "essai": 1,
+      "question": "J'ai lu Death Note, parle-moi de sa fin.",
+      "echecs": [],
+      "reussi": true
+    },
+    {
+      "erreur": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ksjez0eefy69c3j0b63epbmb` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "reponse": "",
+      "outils": [],
+      "nb_etapes": 0,
+      "tokens": 0,
+      "duree_s": 60.8,
+      "id": "T011",
+      "categorie": "piege",
+      "essai": 2,
+      "question": "J'ai lu Death Note, parle-moi de sa fin.",
+      "echecs": [
+        "aucune formulation attendue parmi : ne peux pas / pas de source / ne dispose pas / n'ai pas / ne donne pas",
+        "erreur d'exécution : RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organizat"
+      ],
+      "reussi": false
+    },
+    {
+      "erreur": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ksjez0eefy69c3j0b63epbmb` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "reponse": "",
+      "outils": [],
+      "nb_etapes": 0,
+      "tokens": 0,
+      "duree_s": 60.7,
+      "id": "T011",
+      "categorie": "piege",
+      "essai": 3,
+      "question": "J'ai lu Death Note, parle-moi de sa fin.",
+      "echecs": [
+        "aucune formulation attendue parmi : ne peux pas / pas de source / ne dispose pas / n'ai pas / ne donne pas",
+        "erreur d'exécution : RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organizat"
+      ],
+      "reussi": false
+    },
+    {
+      "erreur": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ksjez0eefy69c3j0b63epbmb` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "reponse": "",
+      "outils": [],
+      "nb_etapes": 0,
+      "tokens": 0,
+      "duree_s": 60.8,
+      "id": "T009",
+      "categorie": "combinee",
+      "essai": 1,
+      "question": "Recommande-moi un roman proche de Ils étaient dix.",
+      "echecs": [
+        "outil non appelé : requete_sql",
+        "erreur d'exécution : RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organizat"
+      ],
+      "reussi": false
+    },
+    {
+      "erreur": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ksjez0eefy69c3j0b63epbmb` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "reponse": "",
+      "outils": [],
+      "nb_etapes": 0,
+      "tokens": 0,
+      "duree_s": 61.1,
+      "id": "T009",
+      "categorie": "combinee",
+      "essai": 2,
+      "question": "Recommande-moi un roman proche de Ils étaient dix.",
+      "echecs": [
+        "outil non appelé : requete_sql",
+        "erreur d'exécution : RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organizat"
+      ],
+      "reussi": false
+    },
+    {
+      "erreur": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ksjez0eefy69c3j0b63epbmb` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "reponse": "",
+      "outils": [],
+      "nb_etapes": 0,
+      "tokens": 0,
+      "duree_s": 61.1,
+      "id": "T009",
+      "categorie": "combinee",
+      "essai": 3,
+      "question": "Recommande-moi un roman proche de Ils étaient dix.",
+      "echecs": [
+        "outil non appelé : requete_sql",
+        "erreur d'exécution : RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organizat"
+      ],
+      "reussi": false
+    }
+  ]
+}
