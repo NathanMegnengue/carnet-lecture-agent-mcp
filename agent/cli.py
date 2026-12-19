@@ -43,7 +43,7 @@ async def main():
                 historique.append(("user", question))
                 try:
                     resultat = await graphe.ainvoke(
-                        {"messages": historique}, {"recursion_limit": 12}
+                        {"messages": historique}, {"recursion_limit": 20}
                     )
                 except Exception as erreur:
                     print(f"\n[erreur] {type(erreur).__name__}: {erreur}")

@@ -1,5 +1,19 @@
-from langchain_core.messages import SystemMessage, ToolMessage
+from langchain_core.messages import AIMessage, SystemMessage, ToolMessage
 from langgraph.graph import END, START, MessagesState, StateGraph
+
+from agent.guardrails import (
+    CONSIGNE_APPEL_REPETE,
+    CONSIGNE_REFUS_DEFINITIF,
+    MESSAGE_APPEL_INVALIDE,
+    MESSAGE_LIMITE,
+    NOTE_SOURCE,
+    appel_outil_invalide,
+    appels_du_tour,
+    doit_citer_wikipedia,
+    limite_atteinte,
+    refus_deja_constate,
+    signature,
+)
 
 SYSTEM_PROMPT = """Tu es l'assistant du carnet de lecture de l'utilisateur (livres et mangas).
 Tu le tutoies et tu réponds en français, de façon courte et claire.
@@ -39,18 +53,44 @@ def construire_graphe(llm, session, outils_mcp):
 
     async def noeud_llm(state: MessagesState):
         messages = [SystemMessage(content=SYSTEM_PROMPT)] + state["messages"]
-        reponse = await llm_avec_outils.ainvoke(messages)
+        reponse = None
+        for _ in range(2):  # un seul réessai si le modèle produit un appel d'outil invalide
+            try:
+                reponse = await llm_avec_outils.ainvoke(messages)
+                break
+            except Exception as erreur:
+                if not appel_outil_invalide(erreur):
+                    raise
+        if reponse is None:
+            return {"messages": [AIMessage(content=MESSAGE_APPEL_INVALIDE)]}
+        if reponse.tool_calls and limite_atteinte(state["messages"]):
+            return {"messages": [AIMessage(content=MESSAGE_LIMITE)]}
+        texte = str(reponse.content)
+        if not reponse.tool_calls and doit_citer_wikipedia(state["messages"], texte):
+            reponse = AIMessage(
+                content=texte + NOTE_SOURCE,
+                id=reponse.id,
+                usage_metadata=getattr(reponse, "usage_metadata", None),
+            )
         return {"messages": [reponse]}
 
     async def noeud_outils(state: MessagesState):
         dernier = state["messages"][-1]
+        deja_vus = {signature(a) for a in appels_du_tour(state["messages"][:-1])}
         resultats = []
         for appel in dernier.tool_calls:
             print(f"   [outil] {appel['name']}({appel['args']})")
-            reponse = await session.call_tool(appel["name"], appel["args"])
-            texte = "\n".join(b.text for b in reponse.content if hasattr(b, "text"))
-            if reponse.isError:
-                texte = f"ERREUR : {texte}"
+            sig = signature(appel)
+            if refus_deja_constate(appel["name"], state["messages"]):
+                texte = CONSIGNE_REFUS_DEFINITIF
+            elif sig in deja_vus:
+                texte = CONSIGNE_APPEL_REPETE
+            else:
+                reponse = await session.call_tool(appel["name"], appel["args"])
+                texte = "\n".join(b.text for b in reponse.content if hasattr(b, "text"))
+                if reponse.isError:
+                    texte = f"ERREUR : {texte}"
+            deja_vus.add(sig)
             print("   [résultat]", " ".join(texte.split())[:1500])
             resultats.append(
                 ToolMessage(content=texte, tool_call_id=appel["id"], name=appel["name"])

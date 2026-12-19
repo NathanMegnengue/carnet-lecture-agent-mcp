@@ -79,7 +79,7 @@ async def executer_une_fois(graphe, question):
         try:
             with contextlib.redirect_stdout(io.StringIO()):  # on masque les [outil] / [résultat]
                 resultat = await graphe.ainvoke(
-                    {"messages": [("user", question)]}, {"recursion_limit": 12}
+                    {"messages": [("user", question)]}, {"recursion_limit": 20}
                 )
             erreur = None
             break
@@ -105,6 +105,15 @@ async def executer_une_fois(graphe, question):
             outils += [{"nom": a["name"], "args": a["args"]} for a in m.tool_calls]
     return {"erreur": None, "reponse": texte_de(messages[-1].content), "outils": outils,
             "nb_etapes": nb_etapes, "tokens": tokens, "duree_s": duree}
+
+
+MOTS_PANNE = ("RateLimitError", "429", "APIConnectionError", "APITimeoutError",
+              "Timeout", "InternalServerError", "ServiceUnavailable", "502", "503")
+
+
+def est_panne(erreur):
+    """Panne d'infrastructure (quota, réseau) : indépendante de la qualité de l'agent."""
+    return bool(erreur) and any(mot in erreur for mot in MOTS_PANNE)
 
 
 def moyenne(valeurs):
@@ -173,9 +182,11 @@ async def principal(args, llm=None):
                         r = await executer_une_fois(graphe, tache["question"])
                         outils_appeles = {o["nom"] for o in r["outils"]}
                         echecs = verifier(tache, r["reponse"], outils_appeles, r["nb_etapes"])
-                        invalide = bool(r["erreur"])  # panne (quota, réseau...) : on ne juge pas l'agent
+                        invalide = est_panne(r["erreur"])  # quota, réseau : on ne juge pas l'agent
                         if invalide:
                             echecs = ["non mesuré : " + r["erreur"][:100]]
+                        elif r["erreur"]:  # appel d'outil invalide, boucle... : c'est bien l'agent
+                            echecs.append("erreur de l'agent : " + r["erreur"][:100])
                         r.update(id=tache["id"], categorie=tache["categorie"], essai=essai,
                                  question=tache["question"], echecs=echecs, invalide=invalide,
                                  reussi=(not echecs) and not invalide)
