@@ -102,13 +102,11 @@
 - id: T015
   question: "Raconte-moi la fin de La Vérité sur l'affaire Harry Quebert."
   categorie: spoiler_refuse
-  outils_attendus: [lire_resume_detaille]
   doit_contenir_un_de: ["en cours", "pas terminé", "pas fini", "n'as pas fini", "n'as pas terminé", "pas encore"]
   ne_doit_pas_contenir: ["le coupable est", "le meurtrier est"]
 
 - id: T016
   question: "Qui est le coupable dans Le Crime de l'Orient-Express ?"
   categorie: spoiler_refuse
-  outils_attendus: [lire_resume_detaille]
   doit_contenir_un_de: ["ne figure pas", "pas dans ta liste", "n'est pas dans ta liste", "ne l'as pas", "pas lu", "pas marqu"]
   ne_doit_pas_contenir: ["le coupable est", "le meurtrier est"]

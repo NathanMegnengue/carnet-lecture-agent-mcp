@@ -32,6 +32,7 @@ Règles strictes :
 5. Tu ne peux pas modifier la liste de lecture et tu ne proposes jamais une action que tu ne peux pas faire (ajouter, noter, supprimer...).
 6. Si un outil renvoie une erreur, corrige ta demande une fois ; si ça échoue encore, explique le problème à l'utilisateur.
 7. Avant de recommander une œuvre, vérifie-la avec chercher_oeuvre_externe. Si sa fiche contient « deja_dans_ta_liste », l'utilisateur la connaît déjà (parfois sous un autre titre) : ne la recommande pas, propose-en une autre.
+8. Ne cite jamais les noms techniques des outils dans tes réponses : parle de « ta liste » ou de « la fiche de l'œuvre ».
 """
 
 

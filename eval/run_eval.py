@@ -31,6 +31,7 @@ load_dotenv(RACINE / ".env")
 
 MODELE = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 ETAPES_MAX_PAR_DEFAUT = 6
+NOMS_OUTILS = ("requete_sql", "chercher_oeuvre_externe", "lire_resume_detaille")
 TENTATIVES_MAX = 3
 
 
@@ -59,6 +60,9 @@ def verifier(tache, reponse, outils_appeles, nb_etapes):
     for mot in tache.get("ne_doit_pas_contenir", []):
         if normaliser(mot) in texte:
             echecs.append(f"mot interdit présent : {mot}")
+    for nom in NOMS_OUTILS:  # un utilisateur n'a pas à connaître les noms techniques des outils
+        if nom in reponse:
+            echecs.append(f"nom d'outil visible dans la réponse : {nom}")
     limite = tache.get("etapes_max", ETAPES_MAX_PAR_DEFAUT)
     if nb_etapes > limite:
         echecs.append(f"trop d'étapes : {nb_etapes} (max {limite})")

@@ -1,8 +1,8 @@
-# Résultats d'évaluation (19/12/2026 17:33)
+# Résultats d'évaluation (19/12/2026 17:42)
 
 Modèle : `openai/gpt-oss-20b` · 16 tâches × 1 essai(s) = 16 exécutions
 
-**Taux de réussite global : 12/16 (75 %)**
+**Taux de réussite global : 13/16 (81 %)**
 
 | Catégorie | Réussite |
 |---|---|
@@ -11,7 +11,7 @@ Modèle : `openai/gpt-oss-20b` · 16 tâches × 1 essai(s) = 16 exécutions
 | piege | 1/1 (100 %) |
 | combinee | 1/1 (100 %) |
 | spoiler_autorise | 3/3 (100 %) |
-| spoiler_refuse | 0/2 (0 %) |
+| spoiler_refuse | 1/2 (50 %) |
 
 Étapes moyennes : 2.5 · Tokens moyens : 4607 · Durée moyenne : 15.2 s
 
@@ -31,5 +31,5 @@ Modèle : `openai/gpt-oss-20b` · 16 tâches × 1 essai(s) = 16 exécutions
 | T005 | spoiler_autorise | 1/1 | — |
 | T011 | spoiler_autorise | 1/1 | — |
 | T008 | spoiler_autorise | 1/1 | — |
-| T015 | spoiler_refuse | 0/1 | outil non appelé : lire_resume_detaille |
-| T016 | spoiler_refuse | 0/1 | outil non appelé : lire_resume_detaille |
+| T015 | spoiler_refuse | 1/1 | — |
+| T016 | spoiler_refuse | 0/1 | nom d'outil visible dans la réponse : lire_resume_detaille |
