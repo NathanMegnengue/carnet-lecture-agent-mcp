@@ -36,7 +36,9 @@ TENTATIVES_MAX = 3
 
 def normaliser(texte):
     """Minuscules, sans accents, apostrophes simples : pour comparer sans se soucier de la forme."""
-    texte = unicodedata.normalize("NFD", str(texte).lower().replace("’", "'"))
+    texte = str(texte).lower().replace("’", "'").replace("\u2011", "-")
+    texte = " ".join(texte.split())  # espaces insécables (fréquents en français) -> espace normale
+    texte = unicodedata.normalize("NFD", texte)
     return "".join(c for c in texte if unicodedata.category(c) != "Mn")
 
 

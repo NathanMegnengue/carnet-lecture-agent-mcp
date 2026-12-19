@@ -78,3 +78,10 @@ Conséquences : garde-fous en code en priorité (aucune requête), une passe com
 
 ## Wikipédia FR
 L'introduction (champ extract) ne contient que des informations de publication, sans intrigue ni spoiler. L'intrigue est dans la section « Résumé », à n'exposer que pour les œuvres marquées « lu ».
+
+## Essai 7, 19 déc. 2026 : gpt-oss-20b (1 essai, avant correction des doublons) et 120b ciblé
+20b : 10/16 affichés. Après lecture des réponses, 3 des 5 échecs « simples » étaient de faux négatifs de l'évaluateur.
+Cause : le modèle écrit des espaces insécables dans les titres (« Death Note » avec une espace spéciale) ; la comparaison de mots les voyait comme différents.
+Corrections : normalisation des espaces (évaluateur ET recherche de titres côté serveur), script de réévaluation hors-ligne (eval/reevaluer.py), les sorties brutes ne sont jamais modifiées.
+Vrais échecs du 20b : T013 (compte les mangas avec les livres : oubli du filtre type = 'livre'), T007 (intrigue improvisée), T016 (affirme qu'un outil a refusé sans l'avoir appelé).
+Nouvelle exigence : T015 et T016 doivent appeler lire_resume_detaille, la décision venant du serveur.
