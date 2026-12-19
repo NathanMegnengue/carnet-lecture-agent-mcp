@@ -10,6 +10,7 @@ import contextlib
 import io
 import json
 import os
+import re
 import sys
 import time
 import unicodedata
@@ -86,7 +87,7 @@ async def executer_une_fois(graphe, question):
         except Exception as e:
             erreur = f"{type(e).__name__}: {e}"
             limite_debit = "429" in erreur or "rate" in erreur.lower()
-            if limite_debit and tentative < TENTATIVES_MAX:
+            if limite_debit and not est_quota_jour(erreur) and tentative < TENTATIVES_MAX:
                 await asyncio.sleep(20 * tentative)  # quota Groq atteint : on patiente
                 continue
             break
@@ -114,6 +115,11 @@ MOTS_PANNE = ("RateLimitError", "429", "APIConnectionError", "APITimeoutError",
 def est_panne(erreur):
     """Panne d'infrastructure (quota, réseau) : indépendante de la qualité de l'agent."""
     return bool(erreur) and any(mot in erreur for mot in MOTS_PANNE)
+
+
+def est_quota_jour(erreur):
+    """Limite quotidienne atteinte : inutile de réessayer avant plusieurs heures."""
+    return bool(erreur) and any(m in erreur for m in ("per day", "(RPD)", "(TPD)"))
 
 
 def moyenne(valeurs):
@@ -177,6 +183,7 @@ async def principal(args, llm=None):
                 outils_mcp = (await session.list_tools()).tools
                 graphe = construire_graphe(llm, session, outils_mcp)
 
+                arret = False
                 for tache in taches:
                     for essai in range(1, args.repeats + 1):
                         r = await executer_une_fois(graphe, tache["question"])
@@ -196,6 +203,18 @@ async def principal(args, llm=None):
                         print(f"{tache['id']} essai {essai}/{args.repeats} : {etat}"
                               f"({r['nb_etapes']} étapes, {r['duree_s']} s){detail}", flush=True)
                         await asyncio.sleep(args.pause)
+                        if est_quota_jour(r["erreur"]):
+                            attente = re.search(r"try again in ([0-9hms.]+)", r["erreur"])
+                            print("\n>>> Quota quotidien de Groq atteint : évaluation arrêtée. "
+                                  f"Réessaie dans {attente.group(1) if attente else 'quelques heures'}.")
+                            arret = True
+                            break
+                    if arret:
+                        break
+
+    if all(r["invalide"] for r in runs):
+        print("Aucune exécution mesurée : rien n'est enregistré.")
+        return
 
     dossier = RACINE / "eval" / "resultats"
     dossier.mkdir(exist_ok=True)

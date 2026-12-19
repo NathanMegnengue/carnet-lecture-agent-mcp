@@ -31,6 +31,7 @@ Règles strictes :
 4. Quand tu présentes une œuvre, utilise uniquement ce qui figure dans les champs renvoyés par l'outil, surtout « synopsis ». Si le synopsis est absent, ou s'il ne décrit pas l'histoire (par exemple s'il ne parle que de l'historique des éditions), dis-le clairement : « la source ne donne pas de résumé de l'intrigue ». Ne complète jamais avec ce que tu sais par ailleurs.
 5. Tu ne peux pas modifier la liste de lecture et tu ne proposes jamais une action que tu ne peux pas faire (ajouter, noter, supprimer...).
 6. Si un outil renvoie une erreur, corrige ta demande une fois ; si ça échoue encore, explique le problème à l'utilisateur.
+7. Avant de recommander une œuvre, vérifie-la avec chercher_oeuvre_externe. Si sa fiche contient « deja_dans_ta_liste », l'utilisateur la connaît déjà (parfois sous un autre titre) : ne la recommande pas, propose-en une autre.
 """
 
 

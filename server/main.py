@@ -27,6 +27,7 @@ def requete_sql(requete: str) -> list[dict]:
     La table s'appelle `lectures` et ses colonnes sont :
     - id (entier)
     - titre (texte)
+    - titre_alternatif (texte : titre dans une autre langue, souvent vide)
     - auteur (texte)
     - type (texte : 'livre' ou 'manga')
     - genre (texte : par exemple 'polar', 'thriller', 'shonen')
@@ -175,6 +176,9 @@ async def chercher_oeuvre_externe(titre: str, categorie: str) -> list[dict]:
       rien n'est trouvé.
     - categorie : 'livre' ou 'manga'.
 
+    Si une fiche contient « deja_dans_ta_liste », l'utilisateur connaît déjà cette
+    œuvre (ou une œuvre très proche), parfois sous un autre titre.
+
     Renvoie jusqu'à 3 œuvres. Le synopsis est court et ne contient pas la fin de
     l'histoire : cet outil ne permet PAS de raconter une intrigue en détail.
     """
@@ -200,6 +204,10 @@ async def chercher_oeuvre_externe(titre: str, categorie: str) -> list[dict]:
 
     if not resultats:
         return [{"info": f"Aucune œuvre trouvée pour « {titre} ». Essaie un autre titre."}]
+    for fiche in resultats:
+        doublon = _chercher_doublon(fiche.get("titre"), fiche.get("titre_original"))
+        if doublon:
+            fiche["deja_dans_ta_liste"] = doublon
     return resultats
 
 
@@ -217,22 +225,40 @@ def _normaliser(texte):
     return "".join(c for c in texte if unicodedata.category(c) != "Mn")
 
 
-def _trouver_dans_la_liste(titre):
-    """Cherche l'œuvre dans la liste de lecture (sans tenir compte des accents ni des majuscules)."""
-    cible = _normaliser(titre).strip()
+def _lire_liste():
     conn = sqlite3.connect(f"{DB_PATH.as_uri()}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
     try:
-        lignes = [dict(l) for l in conn.execute("SELECT titre, auteur, type, statut FROM lectures")]
+        requete = "SELECT titre, titre_alternatif, auteur, type, statut, note FROM lectures"
+        return [dict(ligne) for ligne in conn.execute(requete)]
     finally:
         conn.close()
+
+
+def _trouver_dans_la_liste(titre):
+    """Cherche l'œuvre dans la liste de lecture (titre français ou autre titre, sans accents ni majuscules)."""
+    cible = _normaliser(titre).strip()
+    if not cible:
+        return None
+    lignes = _lire_liste()
     for ligne in lignes:
-        if _normaliser(ligne["titre"]) == cible:
+        if cible in (_normaliser(ligne["titre"]), _normaliser(ligne["titre_alternatif"] or "")):
             return ligne
     if len(cible) >= 5:  # titre abrégé : « Roger Ackroyd » pour « Le Meurtre de Roger Ackroyd »
         for ligne in lignes:
-            if cible in _normaliser(ligne["titre"]):
+            if cible in _normaliser(ligne["titre"]) or cible in _normaliser(ligne["titre_alternatif"] or ""):
                 return ligne
+    return None
+
+
+def _chercher_doublon(*titres):
+    """Une œuvre de la liste (ou très proche) porte-t-elle ce titre, sous n'importe quelle langue ?"""
+    candidats = [_normaliser(t) for t in titres if t]
+    for ligne in _lire_liste():
+        for nom in (ligne["titre"], ligne["titre_alternatif"]):
+            n = _normaliser(nom or "")
+            if len(n) >= 6 and any(n == t or n in t for t in candidats):
+                return {"titre": ligne["titre"], "statut": ligne["statut"], "note": ligne["note"]}
     return None
 
 
