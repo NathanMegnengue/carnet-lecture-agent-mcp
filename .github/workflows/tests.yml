@@ -1,0 +1,23 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests-hors-ligne:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Installer les dépendances
+        run: pip install -r requirements.txt
+      - name: Créer la base de lectures
+        run: python data/init_db.py
+      - name: Tests des garde-fous (faux modèle, aucun quota)
+        run: python -m tests.test_garde_fous
+      - name: Tests des doublons
+        run: python -m tests.test_doublons

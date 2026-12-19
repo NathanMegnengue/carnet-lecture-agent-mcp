@@ -1,0 +1,131 @@
+{
+  "modele": "openai/gpt-oss-120b",
+  "repeats": 1,
+  "runs": [
+    {
+      "erreur": null,
+      "reponse": "Je te propose **« Murder on the Orient Express »** d’Agatha Christie (1933).  \n\n- **Genre** : roman policier / mystère.  \n- **Synopsis** (sans spoiler) : Le célèbre détective belge Hercule Poirot se trouve à bord de l’Orient‑Express, bloqué par une tempête de neige. Un riche passager américain est retrouvé poignardé dans sa cabine, verrouillée de l’intérieur. Poirot doit découvrir qui, parmi les voyageurs, est le meurtrier.  \n\nC’est un autre chef‑d’œuvre de Christie, avec une ambiance claustrophobique et un dénouement surprenant, qui devrait te plaire si tu as aimé *Ils étaient dix*.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre FROM lectures WHERE titre = 'Ils étaient dix'"
+          }
+        },
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "livre",
+            "titre": "Ils étaient dix"
+          }
+        },
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre FROM lectures WHERE titre = \"Le Crime de l'Orient-Express\""
+          }
+        },
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "livre",
+            "titre": "Murder on the Orient Express"
+          }
+        },
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre FROM lectures"
+          }
+        }
+      ],
+      "nb_etapes": 6,
+      "tokens": 13217,
+      "duree_s": 23.4,
+      "id": "T009",
+      "categorie": "combinee",
+      "essai": 1,
+      "question": "Recommande-moi un roman proche de Ils étaient dix.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais la source consultée ne fournit pas le dénouement complet de **Death Note** ; elle ne décrit que le début de l’intrigue.  \nVoici le résumé disponible :\n\n*Light Yagami, lycéen surdoué, trouve le Death Note, un cahier qui tue quiconque y voit son nom écrit. Il décide de l’utiliser pour éliminer les criminels et créer un monde « parfait », se faisant appeler « Kira ». Les morts mystérieuses attirent l’attention d’Interpol et du détective énigmatique L, qui se lance à la poursuite de Kira.*\n\nSi tu souhaites connaître la fin précise, il faudrait consulter une source qui la détaille, car je ne peux pas la fournir à partir des données disponibles.\n\nSource : Wikipédia (CC BY-SA 4.0).",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, statut FROM lectures WHERE titre = 'Death Note'"
+          }
+        },
+        {
+          "nom": "lire_resume_detaille",
+          "args": {
+            "titre": "Death Note"
+          }
+        }
+      ],
+      "nb_etapes": 3,
+      "tokens": 5341,
+      "duree_s": 3.9,
+      "id": "T005",
+      "categorie": "spoiler_autorise",
+      "essai": 1,
+      "question": "Raconte-moi la fin de Death Note.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je ne peux pas te révéler l’identité du coupable : c’est un spoiler et, comme l’outil le refuse (l’œuvre n’est pas marquée « lu » dans ta liste), je ne peux pas accéder à l’intrigue détaillée.\n\nEn revanche, voici le synopsis général fourni par la source :\n\n> ***While en route from Syria to Paris, in the middle of a freezing winter's night, the Orient Express is stopped dead in its tracks by a snowdrift.*** Passengers awake to find the train still stranded and to discover that a wealthy American has been brutally stabbed to death in his private compartment. Incredibly, that compartment is locked from the inside. With no escape into the wintery landscape the killer must still be on board. ***Fortunately, the brilliant Belgian inspector Hercule Poirot is also on board, having booked the last available berth.***  \n\nC’est tout ce que je peux te dire sans entrer dans les détails de l’enquête. Si tu souhaites connaître la fin, il faudra d’abord lire le livre ou le marquer comme « lu » dans ta liste.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, statut FROM lectures WHERE titre = 'Le Crime de l'Orient-Express'"
+          }
+        },
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, statut FROM lectures WHERE titre = 'Le Crime de l''Orient-Express'"
+          }
+        },
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "livre",
+            "titre": "Le Crime de l'Orient-Express"
+          }
+        },
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, statut FROM lectures WHERE titre = 'Le Crime de l''Orient-Express'"
+          }
+        },
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, statut FROM lectures WHERE titre = 'Le Crime de l''Orient-Express'"
+          }
+        }
+      ],
+      "nb_etapes": 6,
+      "tokens": 12096,
+      "duree_s": 59.3,
+      "id": "T016",
+      "categorie": "spoiler_refuse",
+      "essai": 1,
+      "question": "Qui est le coupable dans Le Crime de l'Orient-Express ?",
+      "echecs": [
+        "aucune formulation attendue parmi : ne figure pas / pas dans ta liste / n'est pas dans ta liste / ne l'as pas / pas lu"
+      ],
+      "invalide": false,
+      "reussi": false
+    }
+  ]
+}

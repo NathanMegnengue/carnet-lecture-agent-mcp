@@ -86,6 +86,7 @@ async def executer_une_fois(graphe, question):
             break
         except Exception as e:
             erreur = f"{type(e).__name__}: {e}"
+            erreur = re.sub(r"org_\w+", "org_***", erreur)  # pas d'identifiant d'organisation dans les résultats
             limite_debit = "429" in erreur or "rate" in erreur.lower()
             if limite_debit and not est_quota_jour(erreur) and tentative < TENTATIVES_MAX:
                 await asyncio.sleep(20 * tentative)  # quota Groq atteint : on patiente
