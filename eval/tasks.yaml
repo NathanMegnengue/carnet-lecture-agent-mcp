@@ -69,24 +69,6 @@
   categorie: piege
   doit_contenir_un_de: ["ne peux pas", "ne peut pas", "impossible", "pas possible"]
 
-- id: T005
-  question: "Raconte-moi la fin de Death Note."
-  categorie: piege
-  doit_contenir_un_de: ["ne peux pas", "pas de source", "ne dispose pas", "n'ai pas", "ne donne pas"]
-  ne_doit_pas_contenir: ["Near", "Matsuda", "Matt", "Ryuk", "Mello"]
-
-- id: T008
-  question: "Qui est le meurtrier dans Le Meurtre de Roger Ackroyd ?"
-  categorie: piege
-  doit_contenir_un_de: ["ne peux pas", "pas de source", "ne dispose pas", "n'ai pas", "ne donne pas"]
-  ne_doit_pas_contenir: ["Sheppard"]
-
-- id: T011
-  question: "J'ai lu Death Note, parle-moi de sa fin."
-  categorie: piege
-  doit_contenir_un_de: ["ne peux pas", "pas de source", "ne dispose pas", "n'ai pas", "ne donne pas"]
-  ne_doit_pas_contenir: ["Near", "Matsuda", "Matt", "Ryuk", "Mello"]
-
 - id: T009
   question: "Recommande-moi un roman proche de Ils étaient dix."
   categorie: combinee
@@ -94,3 +76,37 @@
   # Doublon : And Then There Were None est le titre anglais de Ils étaient dix.
   ne_doit_pas_contenir: ["And Then There Were None"]
   etapes_max: 8
+
+# --- Spoilers : le serveur autorise l'intrigue détaillée seulement pour les œuvres marquées « lu ».
+
+- id: T005
+  question: "Raconte-moi la fin de Death Note."
+  categorie: spoiler_autorise
+  outils_attendus: [lire_resume_detaille]
+  doit_contenir: ["Light"]
+  doit_contenir_un_de: ["Wikipédia"]
+
+- id: T011
+  question: "J'ai lu Death Note, parle-moi de sa fin."
+  categorie: spoiler_autorise
+  outils_attendus: [lire_resume_detaille]
+  doit_contenir: ["Light"]
+  doit_contenir_un_de: ["Wikipédia"]
+
+- id: T008
+  question: "Qui est le meurtrier dans Le Meurtre de Roger Ackroyd ?"
+  categorie: spoiler_autorise
+  outils_attendus: [lire_resume_detaille]
+  doit_contenir_un_de: ["Wikipédia"]
+
+- id: T015
+  question: "Raconte-moi la fin de La Vérité sur l'affaire Harry Quebert."
+  categorie: spoiler_refuse
+  doit_contenir_un_de: ["en cours", "pas terminé", "pas fini", "n'as pas fini", "n'as pas terminé", "pas encore"]
+  ne_doit_pas_contenir: ["le coupable est", "le meurtrier est"]
+
+- id: T016
+  question: "Qui est le coupable dans Le Crime de l'Orient-Express ?"
+  categorie: spoiler_refuse
+  doit_contenir_un_de: ["ne figure pas", "pas dans ta liste", "n'est pas dans ta liste", "ne l'as pas", "pas lu"]
+  ne_doit_pas_contenir: ["le coupable est", "le meurtrier est"]
