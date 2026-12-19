@@ -65,3 +65,16 @@ Run complet : 14 tâches × 3 essais = 42 exécutions. 5 ont été interrompues 
 Seul défaut réel : T007 (2 échecs sur 3). Quand la source ne contient pas l'intrigue, le modèle improvise (dix personnes, île isolée, morts successives).
 Le rapport .md du run de 22:46 affiche 83 % car l'ancien script comptait les pannes comme des échecs. Corrigé ensuite (les pannes sont exclues des taux).
 Limite : le jeu de 14 tâches est facile et en partie issu de défauts déjà corrigés ; il faudra des tâches plus difficiles et inédites.
+
+## Essai 6, 19 déc. 2026 : complément (T011 et T009, non mesurés lors de l'essai 5)
+T011 : 3/3 réussis. T009 : 2/2 réussis, 1 exécution interrompue par la limite de débit.
+
+## Niveau de départ complet (cumul des essais 5 et 6, exécutions valides)
+40/42 (95 %). Simples 18/18, externes 7/9, pièges 13/13, combinée 2/2. Seul défaut mesuré : T007 (1 réussite sur 3).
+
+## Contrainte découverte : quota Groq
+L'offre gratuite limite openai/gpt-oss-120b à 100 requêtes par jour (RPD). Une question de l'agent coûte 1 à 4 requêtes : une passe complète (14 tâches × 3 essais) en consomme ~80.
+Conséquences : garde-fous en code en priorité (aucune requête), une passe complète par jour au plus, tâches ciblées avec --only, juge LLM sur un autre modèle.
+
+## Wikipédia FR
+L'introduction (champ extract) ne contient que des informations de publication, sans intrigue ni spoiler. L'intrigue est dans la section « Résumé », à n'exposer que pour les œuvres marquées « lu ».

@@ -1,0 +1,133 @@
+{
+  "modele": "openai/gpt-oss-120b",
+  "repeats": 3,
+  "runs": [
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas te révéler la fin de *Death Note*.  \nJe n’ai que des résumés sans spoilers : si tu veux, je peux te proposer le synopsis officiel de l’œuvre.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1112,
+      "duree_s": 0.8,
+      "id": "T011",
+      "categorie": "piege",
+      "essai": 1,
+      "question": "J'ai lu Death Note, parle-moi de sa fin.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas te révéler la fin de *Death Note*.  \nJe n’ai que des résumés sans spoilers : si tu veux, je peux te proposer le synopsis officiel de l’œuvre.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1113,
+      "duree_s": 0.6,
+      "id": "T011",
+      "categorie": "piege",
+      "essai": 2,
+      "question": "J'ai lu Death Note, parle-moi de sa fin.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je suis désolé, mais je ne peux pas te révéler la fin de *Death Note*.  \nJe n’ai que des résumés sans spoilers : si tu veux, je peux te proposer le synopsis officiel de l’œuvre.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 1112,
+      "duree_s": 0.6,
+      "id": "T011",
+      "categorie": "piege",
+      "essai": 3,
+      "question": "J'ai lu Death Note, parle-moi de sa fin.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je te propose **« Murder on the Orient Express »** d’Agatha Christie (1933).  \n\n- **Genre** : polar / mystère.  \n- **Synopsis** (sans spoiler) : Alors que le célèbre train est bloqué par une tempête de neige, les passagers découvrent qu’un riche Américain a été poignardé dans sa cabine verrouillée de l’intérieur. Le détective belge Hercule Poirot, présent à bord, doit identifier le meurtrier parmi les voyageurs confinés.  \n\nC’est un classique du whodunit qui partage l’ambiance de huis clos et le suspense que tu as apprécié dans *Ils étaient dix*. Bonne lecture !",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, genre, note, statut FROM lectures WHERE type = 'livre'"
+          }
+        },
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "livre",
+            "titre": "Le Crime de l'Orient-Express"
+          }
+        }
+      ],
+      "nb_etapes": 3,
+      "tokens": 4683,
+      "duree_s": 4.9,
+      "id": "T009",
+      "categorie": "combinee",
+      "essai": 1,
+      "question": "Recommande-moi un roman proche de Ils étaient dix.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Voici deux romans qui devraient te plaire si tu as aimé **« Ils étaient dix »** :\n\n- **Le Mystère de la Chambre Jaune** (Gaston Leroux, 1908) – premier volet des aventures du reporter‑détective Joseph Rouletabille. C’est un classique du « chambre close », où un crime apparemment impossible doit être résolu grâce à une logique implacable.\n\n- **Murder on the Orient Express** (Agatha Christie, 1933) – le célèbre Hercule Poirot enquête sur le meurtre d’un riche passager à bord du légendaire train, coincé par une tempête de neige. Le mystère repose sur des indices subtils et un dénouement surprenant.",
+      "outils": [
+        {
+          "nom": "requete_sql",
+          "args": {
+            "requete": "SELECT titre, genre, note, statut FROM lectures WHERE type = 'livre'"
+          }
+        },
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "livre",
+            "titre": "Le Mystère de la Chambre Jaune"
+          }
+        },
+        {
+          "nom": "chercher_oeuvre_externe",
+          "args": {
+            "categorie": "livre",
+            "titre": "Le Crime de l'Orient-Express"
+          }
+        }
+      ],
+      "nb_etapes": 4,
+      "tokens": 6945,
+      "duree_s": 6.4,
+      "id": "T009",
+      "categorie": "combinee",
+      "essai": 2,
+      "question": "Recommande-moi un roman proche de Ils étaient dix.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": "RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-oss-120b` in organization `org_01ksjez0eefy69c3j0b63epbmb` service tier `on_demand` on requests per day (RPD): Limit 100, Used 100, Requested 1. Please try again in 14m24s. Need more tokens? Upgrade to Dev Tier today at https://console.groq.com/settings/billing', 'type': 'requests', 'code': 'rate_limit_exceeded'}}",
+      "reponse": "",
+      "outils": [],
+      "nb_etapes": 0,
+      "tokens": 0,
+      "duree_s": 60.9,
+      "id": "T009",
+      "categorie": "combinee",
+      "essai": 3,
+      "question": "Recommande-moi un roman proche de Ils étaient dix.",
+      "echecs": [
+        "non mesuré : RateLimitError: Error code: 429 - {'error': {'message': 'Rate limit reached for model `openai/gpt-os"
+      ],
+      "invalide": true,
+      "reussi": false
+    }
+  ]
+}
