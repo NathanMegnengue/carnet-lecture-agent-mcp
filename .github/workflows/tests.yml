@@ -21,3 +21,5 @@ jobs:
         run: python -m tests.test_garde_fous
       - name: Tests des doublons
         run: python -m tests.test_doublons
+      - name: Tests de l'API web (faux modèle)
+        run: python -m tests.test_web

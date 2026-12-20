@@ -107,6 +107,7 @@ Tests (aucune clé nécessaire) :
 ~~~bash
 python -m tests.test_garde_fous
 python -m tests.test_doublons
+python -m tests.test_web
 ~~~
 
 Évaluation (clé Groq nécessaire, attention au quota) :
@@ -115,6 +116,17 @@ python -m tests.test_doublons
 python -m eval.run_eval --repeats 3
 python -m eval.reevaluer eval/resultats/FICHIER.json
 ~~~
+
+## Interface web
+
+Une page unique (FastAPI + HTML, sans framework) pour discuter avec l'agent. Pour chaque réponse, elle montre les **outils appelés**, le nombre d'étapes, la durée, et **les garde-fous qui se sont déclenchés** (refus du serveur, appel répété bloqué, limite d'appels). La trace des intrigues détaillées est masquée pour éviter les spoilers.
+
+~~~bash
+python -m uvicorn web.app:app --port 8000
+# puis ouvrir http://127.0.0.1:8000
+~~~
+
+L'interface consomme ton quota Groq : ne l'expose pas sur Internet.
 
 ## Structure
 
@@ -125,6 +137,7 @@ agent/guardrails.py    garde-fous appliqués en code
 agent/cli.py           interface en ligne de commande
 data/init_db.py        crée la base de lectures
 eval/                  tâches, évaluation, réévaluation, résultats, journal
+web/                   API FastAPI et page statique
 tests/                 tests sans clé API
 .github/workflows/     CI : lance les tests à chaque envoi
 ~~~
