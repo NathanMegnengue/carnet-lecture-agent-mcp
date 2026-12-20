@@ -6,7 +6,14 @@ Un assistant qui connaît **ma liste de lecture** (livres et mangas), cherche de
 
 Ce projet est surtout un banc d'essai pour construire un agent **fiable** : des garde-fous appliqués en code et une évaluation chiffrée, avec ses erreurs et ses limites documentées. *Projet personnel, en cours.*
 
-> Capture ou GIF de démonstration : à ajouter.
+
+## Démonstration
+
+![Refus décidé par le serveur : l'œuvre est encore en cours de lecture.](docs/demo-refus.png)
+*Refus décidé par le serveur : l'œuvre est encore en cours de lecture.*
+
+![Réponse sourcée, avec la trace des outils appelés.](docs/demo-source.png)
+*Réponse sourcée, avec la trace des outils appelés.*
 
 ## Exemples de questions
 

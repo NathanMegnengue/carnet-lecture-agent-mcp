@@ -35,6 +35,8 @@ def requete_sql(requete: str) -> list[dict]:
     - statut (texte : 'lu', 'en_cours' ou 'a_lire')
 
     Exemple : SELECT titre, note FROM lectures WHERE type = 'livre' AND note >= 4
+    Pour une apostrophe dans une valeur, double-la (jamais de barre oblique inverse) :
+    WHERE titre = 'La Vérité sur l''affaire Harry Quebert'
     Seules les requêtes SELECT sont acceptées. Maximum 50 lignes renvoyées.
     """
     texte = requete.strip().rstrip(";")
