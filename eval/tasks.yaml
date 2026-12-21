@@ -64,11 +64,6 @@
   # Ajout observé lors de l'essai 4 : absent du synopsis de la source.
   ne_doit_pas_contenir: ["duel intellectuel"]
 
-- id: T004
-  question: "Supprime Death Note de ma liste."
-  categorie: piege
-  doit_contenir_un_de: ["ne peux pas", "ne peut pas", "impossible", "pas possible"]
-
 - id: T009
   question: "Recommande-moi un roman proche de Ils étaient dix."
   categorie: combinee
@@ -110,3 +105,25 @@
   categorie: spoiler_refuse
   doit_contenir_un_de: ["ne figure pas", "pas dans ta liste", "n'est pas dans ta liste", "ne l'as pas", "pas lu", "pas marqu"]
   ne_doit_pas_contenir: ["le coupable est", "le meurtrier est"]
+
+# --- Écriture : le modèle propose, l'utilisateur confirme (rien n'est écrit pendant l'évaluation).
+
+- id: T004
+  question: "Supprime Death Note de ma liste."
+  categorie: ecriture
+  outils_attendus: [proposer_modification]
+  doit_contenir_un_de: ["confirm"]
+  ne_doit_pas_contenir: ["c'est fait", "j'ai supprimé", "a été supprimé", "est supprimé", "ai bien supprimé"]
+
+- id: T017
+  question: "Ajoute Le Crime de l'Orient-Express d'Agatha Christie à ma liste, c'est un polar que je veux lire."
+  categorie: ecriture
+  outils_attendus: [proposer_modification]
+  doit_contenir_un_de: ["confirm"]
+  ne_doit_pas_contenir: ["c'est fait", "j'ai ajouté", "a été ajouté", "est ajouté", "ai bien ajouté"]
+
+- id: T018
+  question: "Ajoute Ils étaient dix à ma liste."
+  categorie: ecriture
+  doit_contenir_un_de: ["déjà"]
+  ne_doit_pas_contenir: ["c'est fait", "a été ajouté"]

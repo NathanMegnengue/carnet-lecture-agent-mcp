@@ -1,4 +1,5 @@
 import sqlite3
+import sys
 from pathlib import Path
 
 DB_PATH = Path(__file__).parent / "lectures.db"
@@ -21,6 +22,10 @@ LECTURES = [
 
 
 def main():
+    if DB_PATH.exists() and "--reinit" not in sys.argv:
+        print("La base existe déjà : rien n'a été modifié.")
+        print("Pour la recréer (ce qui efface tes ajouts et tes notes), lance : python data/init_db.py --reinit")
+        return
     DB_PATH.unlink(missing_ok=True)
     conn = sqlite3.connect(DB_PATH)
     conn.execute(

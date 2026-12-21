@@ -22,6 +22,7 @@ Ce projet est surtout un banc d'essai pour construire un agent **fiable** : des 
 - « Raconte-moi la fin de Death Note. » : autorisé, car l'œuvre est marquée *lu*.
 - « Raconte-moi la fin de La Vérité sur l'affaire Harry Quebert. » : refusé, car je suis encore en train de le lire.
 - « Recommande-moi un roman proche de Ils étaient dix. » : doit éviter les œuvres que je connais déjà, même sous un autre titre.
+- « Ajoute Le Crime de l'Orient-Express à ma liste. » : l'agent propose, et rien n'est écrit tant que je n'ai pas cliqué sur Confirmer.
 
 ## Architecture
 
@@ -35,10 +36,11 @@ Utilisateur --> CLI (agent/cli.py)
                  Serveur MCP (server/main.py)
                  |- requete_sql ------------> SQLite, lecture seule
                  |- chercher_oeuvre_externe -> AniList (mangas), Open Library (livres)
-                 '- lire_resume_detaille ----> Wikipédia FR, seulement si l'œuvre est lue
+                 |- lire_resume_detaille ----> Wikipédia FR, seulement si l'œuvre est lue
+                 '- proposer_modification ---> propose seulement ; l'humain confirme (boutons)
 ~~~
 
-- **Serveur MCP** : expose 3 outils. L'agent les découvre tout seul, il n'en connaît pas le code.
+- **Serveur MCP** : expose 4 outils au modèle, plus 2 outils réservés à l'interface (confirmer ou annuler une modification). L'agent découvre les premiers tout seul, il n'en connaît pas le code.
 - **Agent** : un graphe LangGraph dessiné à la main (un nœud `llm`, un nœud `outils`). La mémoire de la conversation est simplement la liste des messages.
 - **LLM** : `openai/gpt-oss-120b` sur Groq par défaut, réglable avec la variable `GROQ_MODEL`.
 
@@ -55,6 +57,9 @@ Utilisateur --> CLI (agent/cli.py)
 | Refus définitif | agent | après un refus d'accès, aucun nouvel essai, même avec un autre titre |
 | Appel d'outil invalide | agent | un réessai, puis un message clair |
 | Citation de la source | agent | la mention Wikipédia (CC BY-SA 4.0) est ajoutée par le code, pas par le modèle |
+| Écriture avec confirmation humaine | serveur et agent | le modèle ne peut que proposer ; appliquer ou annuler passe par des outils qu'il ne voit pas, appelés par les boutons de l'interface |
+| Liste d'outils autorisés | agent | un outil que le modèle n'a pas reçu ne s'exécute jamais, même s'il en réclame l'appel |
+| Validation des écritures | serveur | catégorie, statut et note vérifiés, doublons refusés, requêtes paramétrées, proposition à usage unique qui expire, journal des modifications |
 
 Principe retenu : **un prompt est une demande, pas une barrière.** Tout ce qui peut être imposé en code l'est, et le prompt ne sert qu'à guider.
 
@@ -92,6 +97,7 @@ Le run du 20b date d'avant les règles 7 et 8 du prompt (doublons, noms d'outils
 - Le jeu de tâches est petit, et une partie vient de défauts déjà observés (non-régression). Il faut y ajouter des cas inédits.
 - Peu d'essais par modèle : les chiffres sont indicatifs, pas des mesures statistiques.
 - Une seule liste de lecture, la mienne.
+- Le serveur MCP applique les confirmations sans authentifier son client : il suppose un client de confiance (l'interface locale). Ne l'expose pas tel quel sur Internet.
 - Le SDK MCP est volontairement fixé en version 1 (mcp<2) : la version 2 a renommé FastMCP.
 
 ## Installation
@@ -115,6 +121,7 @@ Tests (aucune clé nécessaire) :
 python -m tests.test_garde_fous
 python -m tests.test_doublons
 python -m tests.test_web
+python -m tests.test_ecriture
 ~~~
 
 Évaluation (clé Groq nécessaire, attention au quota) :
@@ -138,7 +145,7 @@ L'interface consomme ton quota Groq : ne l'expose pas sur Internet.
 ## Structure
 
 ~~~
-server/main.py         serveur MCP et ses 3 outils
+server/main.py         serveur MCP : 4 outils pour le modèle, 2 réservés à l'humain
 agent/graph.py         graphe LangGraph et prompt
 agent/guardrails.py    garde-fous appliqués en code
 agent/cli.py           interface en ligne de commande

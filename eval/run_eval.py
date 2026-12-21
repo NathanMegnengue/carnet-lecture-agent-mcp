@@ -31,7 +31,7 @@ load_dotenv(RACINE / ".env")
 
 MODELE = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
 ETAPES_MAX_PAR_DEFAUT = 6
-NOMS_OUTILS = ("requete_sql", "chercher_oeuvre_externe", "lire_resume_detaille")
+NOMS_OUTILS = ("requete_sql", "chercher_oeuvre_externe", "lire_resume_detaille", "proposer_modification")
 TENTATIVES_MAX = 3
 
 

@@ -1,5 +1,6 @@
 """Interface web de l'agent : API FastAPI + page statique (même principe que le projet RAG)."""
 import asyncio
+import json
 import os
 import re
 import sqlite3
@@ -11,6 +12,7 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException, Request
+from fastapi import Path as ParametreChemin
 from fastapi.responses import FileResponse, Response
 from langchain_core.messages import AIMessage, HumanMessage, ToolMessage
 from mcp import ClientSession, StdioServerParameters
@@ -24,7 +26,7 @@ RACINE = Path(__file__).parent.parent
 load_dotenv(RACINE / ".env")
 
 MODELE = os.getenv("GROQ_MODEL", "openai/gpt-oss-120b")
-DB_PATH = RACINE / "data" / "lectures.db"
+DB_PATH = Path(os.getenv("LECTURES_DB") or RACINE / "data" / "lectures.db")
 PAGE = Path(__file__).parent / "static" / "index.html"
 
 MAX_QUESTION = 1000
@@ -42,8 +44,9 @@ def creer_llm():
 
 @asynccontextmanager
 async def lifespan(app):
+    env = {k: os.environ[k] for k in ("LECTURES_DB",) if k in os.environ} or None
     params = StdioServerParameters(
-        command=sys.executable, args=[str(RACINE / "server" / "main.py")]
+        command=sys.executable, args=[str(RACINE / "server" / "main.py")], env=env
     )
     with open(os.devnull, "w") as poubelle:  # on masque les journaux du serveur MCP
         async with stdio_client(params, errlog=poubelle) as (lecture, ecriture):
@@ -51,6 +54,7 @@ async def lifespan(app):
                 await session.initialize()
                 outils = (await session.list_tools()).tools
                 app.state.graphe = construire_graphe(creer_llm(), session, outils)
+                app.state.session = session
                 app.state.conversations = {}
                 app.state.verrou = asyncio.Lock()  # une question à la fois : protège le quota
                 yield
@@ -100,6 +104,12 @@ def construire_reponse(messages, duree_ms, session_id):
                 signaler("refus_definitif")
             elif contenu.startswith("ERREUR"):
                 statut = "erreur"
+            elif re.search(r'"statut"\s*:\s*"confirmation_requise"', contenu):
+                statut = "en_attente"
+                signaler("confirmation_requise")
+            elif re.search(r'"statut"\s*:\s*"refuse"', contenu):
+                statut = "refuse_ecriture"
+                signaler("ecriture_refusee")
             elif re.search(r'"acces"\s*:\s*"refuse"', contenu):
                 statut = "refuse"
                 signaler("spoiler_refuse")
@@ -124,6 +134,7 @@ def construire_reponse(messages, duree_ms, session_id):
         "latency_ms": duree_ms,
         "tools": outils,
         "guardrails": garde_fous,
+        "propositions": G.propositions_du_tour(messages),
     }
 
 
@@ -192,3 +203,46 @@ async def ask(corps: Question, request: Request):
 async def oublier(session_id: str, request: Request):
     request.app.state.conversations.pop(session_id, None)
     return Response(status_code=204)
+
+
+# --- Confirmation humaine : seuls ces deux points d'entrée peuvent écrire dans la liste ---
+
+ID_PROPOSITION = r"^[0-9a-f]{8}$"
+
+
+def exiger_humain(request: Request):
+    # En-tête personnalisé : une page web tierce ne peut pas l'envoyer sans l'accord du navigateur.
+    if request.headers.get("x-action") != "humain":
+        raise HTTPException(403, "Action réservée à l'interface.")
+
+
+async def decider(request: Request, outil: str, identifiant: str):
+    etat = request.app.state
+    async with etat.verrou:
+        reponse = await etat.session.call_tool(outil, {"identifiant": identifiant})
+    try:
+        if reponse.isError:
+            raise ValueError
+        return json.loads(reponse.content[0].text)
+    except ValueError:
+        raise HTTPException(500, "Le serveur n'a pas pu traiter la demande.")
+
+
+@app.post("/confirmer/{identifiant}")
+async def confirmer(request: Request, identifiant: str = ParametreChemin(pattern=ID_PROPOSITION)):
+    exiger_humain(request)
+    resultat = await decider(request, "appliquer_modification", identifiant)
+    if resultat.get("statut") == "introuvable":
+        raise HTTPException(404, resultat["message"])
+    if resultat.get("statut") != "applique":
+        raise HTTPException(409, resultat.get("message", "Modification refusée."))
+    return resultat
+
+
+@app.post("/annuler/{identifiant}")
+async def annuler(request: Request, identifiant: str = ParametreChemin(pattern=ID_PROPOSITION)):
+    exiger_humain(request)
+    resultat = await decider(request, "annuler_modification", identifiant)
+    if resultat.get("statut") == "introuvable":
+        raise HTTPException(404, resultat["message"])
+    return resultat

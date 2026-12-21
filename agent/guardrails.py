@@ -72,3 +72,25 @@ def doit_citer_wikipedia(messages, reponse):
         for m in tour_courant(messages)
     )
     return utilisee and "wikip" not in reponse.lower()
+
+
+# --- Écriture : le modèle propose, l'humain confirme -------------------------------------
+OUTILS_RESERVES_A_L_HUMAIN = frozenset({"appliquer_modification", "annuler_modification"})
+CONSIGNE_OUTIL_INCONNU = (
+    "Cet outil n'existe pas ou t'est interdit : utilise uniquement les outils fournis. "
+    "Les modifications de la liste doivent être confirmées par l'utilisateur lui-même."
+)
+
+
+def propositions_du_tour(messages):
+    """Modifications proposées pendant ce tour et en attente de confirmation humaine."""
+    propositions = []
+    for m in tour_courant(messages):
+        if isinstance(m, ToolMessage) and m.name == "proposer_modification":
+            try:
+                donnees = json.loads(str(m.content))
+            except ValueError:
+                continue
+            if isinstance(donnees, dict) and donnees.get("statut") == "confirmation_requise":
+                propositions.append({"id": donnees["id"], "resume": donnees["resume"]})
+    return propositions

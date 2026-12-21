@@ -23,3 +23,5 @@ jobs:
         run: python -m tests.test_doublons
       - name: Tests de l'API web (faux modèle)
         run: python -m tests.test_web
+      - name: Tests de l'écriture avec confirmation (copie de la base)
+        run: python -m tests.test_ecriture

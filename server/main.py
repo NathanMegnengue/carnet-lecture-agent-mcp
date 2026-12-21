@@ -1,13 +1,18 @@
 import re
 import sqlite3
+import uuid
+import time
+import os
+import json
 import unicodedata
+from datetime import datetime
 from pathlib import Path
 
 import httpx
 from urllib.parse import quote
 from mcp.server.fastmcp import FastMCP
 
-DB_PATH = Path(__file__).parent.parent / "data" / "lectures.db"
+DB_PATH = Path(os.getenv("LECTURES_DB") or Path(__file__).parent.parent / "data" / "lectures.db")
 MAX_LIGNES = 50
 DELAI_HTTP = 10.0
 MAX_SYNOPSIS = 700
@@ -233,7 +238,7 @@ def _lire_liste():
     conn = sqlite3.connect(f"{DB_PATH.as_uri()}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
     try:
-        requete = "SELECT titre, titre_alternatif, auteur, type, statut, note FROM lectures"
+        requete = "SELECT id, titre, titre_alternatif, auteur, type, statut, note FROM lectures"
         return [dict(ligne) for ligne in conn.execute(requete)]
     finally:
         conn.close()
@@ -394,6 +399,274 @@ async def lire_resume_detaille(titre: str) -> dict:
         "section": section,
         "intrigue": _raccourcir(corps),
     }
+
+
+# --- Écriture : le modèle PROPOSE, l'humain CONFIRME -------------------------------------
+# proposer_modification ne modifie rien. appliquer_modification et annuler_modification sont
+# réservés à l'interface (boutons) : le client ne les montre jamais au modèle.
+
+DELAI_CONFIRMATION = 900  # une proposition expire au bout de 15 minutes
+MAX_EN_ATTENTE = 20
+STATUTS_VALIDES = ("a_lire", "en_cours", "lu")
+CATEGORIES_VALIDES = ("livre", "manga")
+EN_ATTENTE = {}  # identifiant -> {"operation": ..., "resume": ..., "cree_a": ...}
+
+
+def _nettoyer(texte, maximum, nom):
+    texte = " ".join(str(texte or "").split())
+    if not texte:
+        raise ValueError(f"{nom} est obligatoire.")
+    if len(texte) > maximum:
+        raise ValueError(f"{nom} est trop long (maximum {maximum} caractères).")
+    return texte
+
+
+def _valider_note(note):
+    if note is None:
+        return None
+    try:
+        valeur = float(note)
+    except (TypeError, ValueError):
+        raise ValueError("La note doit être un nombre entre 0 et 5.")
+    if not 0 <= valeur <= 5 or valeur * 2 != int(valeur * 2):
+        raise ValueError("La note doit être comprise entre 0 et 5, par pas de 0,5.")
+    return valeur
+
+
+def _format_note(note):
+    return "aucune" if note is None else f"{note:g}".replace(".", ",") + "/5"
+
+
+def _doublon_exact(titre, alternatif=None):
+    """Une œuvre porte-t-elle exactement ce titre (ou cet autre titre) ?"""
+    candidats = {_normaliser(t) for t in (titre, alternatif) if t} - {""}
+    for ligne in _lire_liste():
+        noms = {_normaliser(ligne["titre"]), _normaliser(ligne["titre_alternatif"] or "")} - {""}
+        if candidats & noms:
+            return ligne
+    return None
+
+
+def _trouver_unique(titre):
+    """Renvoie (ligne, None) si l'œuvre est identifiée sans ambiguïté, sinon (None, raison)."""
+    cible = _normaliser(titre).strip()
+    if not cible:
+        return None, "Le titre est obligatoire."
+    lignes = _lire_liste()
+    exactes = [
+        l for l in lignes
+        if cible in (_normaliser(l["titre"]), _normaliser(l["titre_alternatif"] or ""))
+    ]
+    if len(exactes) == 1:
+        return exactes[0], None
+    candidats = exactes
+    if not candidats and len(cible) >= 4:
+        candidats = [
+            l for l in lignes
+            if cible in _normaliser(l["titre"]) or cible in _normaliser(l["titre_alternatif"] or "")
+        ]
+    if len(candidats) == 1:
+        return candidats[0], None
+    if not candidats:
+        return None, f"« {titre} » ne figure pas dans la liste de lecture."
+    noms = ", ".join(f"« {l['titre']} »" for l in candidats[:5])
+    return None, f"Plusieurs œuvres correspondent à « {titre} » : {noms}. Précise le titre."
+
+
+def _preparer(action, titre, categorie, auteur, genre, statut, note, titre_alternatif):
+    """Valide la demande. Renvoie (opération, résumé lisible) ou lève ValueError."""
+    if action not in ("ajouter", "modifier", "supprimer"):
+        raise ValueError("L'action doit valoir 'ajouter', 'modifier' ou 'supprimer'.")
+    titre = _nettoyer(titre, 200, "Le titre")
+
+    if action == "ajouter":
+        categorie = _nettoyer(categorie, 20, "La catégorie (livre ou manga)").lower()
+        if categorie not in CATEGORIES_VALIDES:
+            raise ValueError("La catégorie doit être 'livre' ou 'manga'.")
+        auteur = _nettoyer(auteur, 120, "L'auteur")
+        genre = _nettoyer(genre, 60, "Le genre")
+        statut = statut or "a_lire"
+        if statut not in STATUTS_VALIDES:
+            raise ValueError("Le statut doit être 'a_lire', 'en_cours' ou 'lu'.")
+        note = _valider_note(note)
+        if note is not None and statut != "lu":
+            raise ValueError("Une note n'a de sens que pour une œuvre lue (statut « lu »).")
+        alternatif = _nettoyer(titre_alternatif, 200, "Le titre alternatif") if titre_alternatif else None
+        existante = _doublon_exact(titre, alternatif)
+        if existante:
+            raise ValueError(
+                f"« {existante['titre']} » figure déjà dans la liste (statut : {existante['statut']})."
+            )
+        operation = {"action": "ajouter", "titre": titre, "titre_alternatif": alternatif,
+                     "auteur": auteur, "categorie": categorie, "genre": genre,
+                     "statut": statut, "note": note}
+        resume = f"Ajouter « {titre} » ({categorie}, {genre}, de {auteur}) avec le statut « {statut} »"
+        if note is not None:
+            resume += f" et la note {_format_note(note)}"
+        return operation, resume
+
+    ligne, raison = _trouver_unique(titre)
+    if ligne is None:
+        raise ValueError(raison)
+
+    if action == "supprimer":
+        detail = f"statut : {ligne['statut']}"
+        if ligne["note"] is not None:
+            detail += f", note : {_format_note(ligne['note'])}"
+        return ({"action": "supprimer", "id": ligne["id"], "titre": ligne["titre"]},
+                f"Supprimer « {ligne['titre']} » de ta liste ({detail})")
+
+    # modifier
+    if statut is None and note is None:
+        raise ValueError("Indique le nouveau statut et/ou la nouvelle note.")
+    if statut is not None and statut not in STATUTS_VALIDES:
+        raise ValueError("Le statut doit être 'a_lire', 'en_cours' ou 'lu'.")
+    note = _valider_note(note)
+    statut_final = statut or ligne["statut"]
+    if note is not None and statut_final != "lu":
+        raise ValueError("Une note n'a de sens que pour une œuvre lue : passe son statut à « lu ».")
+    note_finale = note if note is not None else (ligne["note"] if statut_final == "lu" else None)
+    if statut_final == ligne["statut"] and note_finale == ligne["note"]:
+        raise ValueError("Rien à modifier : l'œuvre a déjà ce statut et cette note.")
+    changements = []
+    if statut_final != ligne["statut"]:
+        changements.append(f"statut « {ligne['statut']} » → « {statut_final} »")
+    if note_finale != ligne["note"]:
+        changements.append(f"note {_format_note(ligne['note'])} → {_format_note(note_finale)}")
+    return ({"action": "modifier", "id": ligne["id"], "titre": ligne["titre"],
+             "statut": statut_final, "note": note_finale},
+            f"Modifier « {ligne['titre']} » : " + ", ".join(changements))
+
+
+def _purger_expirees():
+    limite = time.time() - DELAI_CONFIRMATION
+    for identifiant in [i for i, p in EN_ATTENTE.items() if p["cree_a"] < limite]:
+        EN_ATTENTE.pop(identifiant, None)
+
+
+def _executer(op):
+    """Écrit dans la base (seul endroit en lecture-écriture). Lève ValueError si c'est devenu impossible."""
+    if op["action"] == "ajouter":
+        existante = _doublon_exact(op["titre"], op["titre_alternatif"])
+        if existante:  # la liste a pu changer depuis la proposition
+            raise ValueError(f"« {existante['titre']} » figure déjà dans la liste.")
+    conn = sqlite3.connect(DB_PATH)
+    try:
+        with conn:  # une transaction : tout ou rien
+            conn.execute(
+                "CREATE TABLE IF NOT EXISTS journal_modifications ("
+                "id INTEGER PRIMARY KEY AUTOINCREMENT, date TEXT NOT NULL, "
+                "action TEXT NOT NULL, resume TEXT NOT NULL)"
+            )
+            if op["action"] == "ajouter":
+                conn.execute(
+                    "INSERT INTO lectures (titre, titre_alternatif, auteur, type, genre, note, statut) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    (op["titre"], op["titre_alternatif"], op["auteur"], op["categorie"],
+                     op["genre"], op["note"], op["statut"]),
+                )
+                message = f"« {op['titre']} » a été ajouté à ta liste."
+            elif op["action"] == "modifier":
+                curseur = conn.execute(
+                    "UPDATE lectures SET statut = ?, note = ? WHERE id = ?",
+                    (op["statut"], op["note"], op["id"]),
+                )
+                if curseur.rowcount == 0:
+                    raise ValueError("Cette œuvre n'existe plus dans la liste.")
+                message = f"« {op['titre']} » a été modifié."
+            else:
+                curseur = conn.execute("DELETE FROM lectures WHERE id = ?", (op["id"],))
+                if curseur.rowcount == 0:
+                    raise ValueError("Cette œuvre n'existe plus dans la liste.")
+                message = f"« {op['titre']} » a été supprimé de ta liste."
+            conn.execute(
+                "INSERT INTO journal_modifications (date, action, resume) VALUES (?, ?, ?)",
+                (datetime.now().isoformat(timespec="seconds"), op["action"], message),
+            )
+    finally:
+        conn.close()
+    return message
+
+
+@mcp.tool()
+def proposer_modification(
+    action: str,
+    titre: str,
+    categorie: str | None = None,
+    auteur: str | None = None,
+    genre: str | None = None,
+    statut: str | None = None,
+    note: float | None = None,
+    titre_alternatif: str | None = None,
+) -> dict:
+    """Prépare l'ajout, la modification ou la suppression d'une œuvre de la liste de lecture.
+
+    NE MODIFIE RIEN : l'utilisateur doit d'abord confirmer avec les boutons de l'interface.
+    Utilise cet outil quand l'utilisateur demande d'ajouter une œuvre, de changer son statut,
+    de la noter ou de la supprimer.
+
+    Arguments :
+    - action : 'ajouter', 'modifier' ou 'supprimer'.
+    - titre : le titre de l'œuvre (pour modifier ou supprimer, tel qu'il figure dans la liste).
+    - Pour 'ajouter' : categorie ('livre' ou 'manga'), auteur et genre sont obligatoires ;
+      statut ('a_lire', 'en_cours' ou 'lu', 'a_lire' par défaut) ; note (de 0 à 5, par pas de 0,5,
+      seulement si le statut est 'lu') ; titre_alternatif (titre dans une autre langue), facultatif.
+      Si une information obligatoire manque, demande-la à l'utilisateur au lieu de l'inventer.
+    - Pour 'modifier' : statut et/ou note. Une note n'a de sens que pour une œuvre lue ('lu').
+
+    Si le résultat indique « confirmation_requise », décris ce qui est prévu et demande à
+    l'utilisateur de confirmer ; ne dis jamais que c'est fait. Si le résultat indique « refuse »,
+    explique la raison ou demande l'information manquante.
+    """
+    try:
+        operation, resume = _preparer(action, titre, categorie, auteur, genre, statut, note, titre_alternatif)
+    except ValueError as erreur:
+        return {
+            "statut": "refuse",
+            "raison": str(erreur),
+            "consigne": "Explique la raison à l'utilisateur ou demande l'information manquante. "
+                        "Ne réessaie pas sans information nouvelle.",
+        }
+    _purger_expirees()
+    identifiant = uuid.uuid4().hex[:8]
+    EN_ATTENTE[identifiant] = {"operation": operation, "resume": resume, "cree_a": time.time()}
+    while len(EN_ATTENTE) > MAX_EN_ATTENTE:
+        EN_ATTENTE.pop(next(iter(EN_ATTENTE)))
+    return {
+        "statut": "confirmation_requise",
+        "id": identifiant,
+        "resume": resume,
+        "consigne": "Rien n'a été modifié. Décris simplement ce qui est prévu et demande à "
+                    "l'utilisateur de confirmer avec les boutons. Ne dis jamais que c'est fait.",
+    }
+
+
+@mcp.tool()
+def appliquer_modification(identifiant: str) -> dict:
+    """RÉSERVÉ À L'INTERFACE HUMAINE (bouton Confirmer). Le modèle ne doit jamais appeler cet outil.
+
+    Applique une modification préparée par proposer_modification, une seule fois.
+    """
+    _purger_expirees()
+    en_attente = EN_ATTENTE.pop(identifiant, None)
+    if en_attente is None:
+        return {"statut": "introuvable",
+                "message": "Cette proposition n'existe plus (déjà traitée ou expirée)."}
+    try:
+        message = _executer(en_attente["operation"])
+    except ValueError as erreur:
+        return {"statut": "refuse", "message": str(erreur)}
+    return {"statut": "applique", "message": message}
+
+
+@mcp.tool()
+def annuler_modification(identifiant: str) -> dict:
+    """RÉSERVÉ À L'INTERFACE HUMAINE (bouton Annuler). Le modèle ne doit jamais appeler cet outil."""
+    _purger_expirees()
+    if EN_ATTENTE.pop(identifiant, None) is None:
+        return {"statut": "introuvable",
+                "message": "Cette proposition n'existe plus (déjà traitée ou expirée)."}
+    return {"statut": "annule", "message": "Proposition annulée : rien n'a été modifié."}
 
 
 if __name__ == "__main__":
