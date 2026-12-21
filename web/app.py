@@ -189,6 +189,8 @@ async def ask(corps: Question, request: Request):
                 raise HTTPException(429, "Quota quotidien du modèle atteint : réessaie plus tard.")
             if "429" in texte or "RateLimit" in texte:
                 raise HTTPException(429, "Trop de requêtes pour le moment : réessaie dans une minute.")
+            # le détail reste dans le terminal (sans identifiant d'organisation), pas à l'écran
+            print("[erreur modèle]", re.sub(r"org_\w+", "org_***", texte)[:400], flush=True)
             raise HTTPException(502, f"Le modèle n'a pas pu répondre ({type(erreur).__name__}).")
         duree_ms = round((time.perf_counter() - debut) * 1000)
         messages = resultat["messages"]
