@@ -480,6 +480,12 @@ def _preparer(action, titre, categorie, auteur, genre, statut, note, titre_alter
     titre = _nettoyer(titre, 200, "Le titre")
 
     if action == "ajouter":
+        alternatif = _nettoyer(titre_alternatif, 200, "Le titre alternatif") if titre_alternatif else None
+        existante = _doublon_exact(titre, alternatif)  # d'abord : inutile de demander des détails pour un doublon
+        if existante:
+            raise ValueError(
+                f"« {existante['titre']} » figure déjà dans la liste (statut : {existante['statut']})."
+            )
         categorie = _nettoyer(categorie, 20, "La catégorie (livre ou manga)").lower()
         if categorie not in CATEGORIES_VALIDES:
             raise ValueError("La catégorie doit être 'livre' ou 'manga'.")
@@ -491,12 +497,6 @@ def _preparer(action, titre, categorie, auteur, genre, statut, note, titre_alter
         note = _valider_note(note)
         if note is not None and statut != "lu":
             raise ValueError("Une note n'a de sens que pour une œuvre lue (statut « lu »).")
-        alternatif = _nettoyer(titre_alternatif, 200, "Le titre alternatif") if titre_alternatif else None
-        existante = _doublon_exact(titre, alternatif)
-        if existante:
-            raise ValueError(
-                f"« {existante['titre']} » figure déjà dans la liste (statut : {existante['statut']})."
-            )
         operation = {"action": "ajouter", "titre": titre, "titre_alternatif": alternatif,
                      "auteur": auteur, "categorie": categorie, "genre": genre,
                      "statut": statut, "note": note}

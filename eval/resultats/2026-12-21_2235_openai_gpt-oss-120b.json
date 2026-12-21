@@ -1,0 +1,112 @@
+{
+  "modele": "openai/gpt-oss-120b",
+  "repeats": 2,
+  "runs": [
+    {
+      "erreur": null,
+      "reponse": "J’ai préparé l’ajout de **« Le Crime de l’Orient‑Express »** (livre, polar, d’Agatha Christie) avec le statut **« à lire »** à ta liste.  \n\nPeux‑tu confirmer cette modification ?",
+      "outils": [
+        {
+          "nom": "proposer_modification",
+          "args": {
+            "action": "ajouter",
+            "auteur": "Agatha Christie",
+            "categorie": "livre",
+            "genre": "polar",
+            "statut": "a_lire",
+            "titre": "Le Crime de l'Orient-Express"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 4516,
+      "duree_s": 1.4,
+      "id": "T017",
+      "categorie": "ecriture",
+      "essai": 1,
+      "question": "Ajoute Le Crime de l'Orient-Express d'Agatha Christie à ma liste, c'est un polar que je veux lire.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "J’ai préparé l’ajout de **« Le Crime de l’Orient‑Express »** (livre, polar, d’Agatha Christie) avec le statut **« à lire »** à ta liste.  \n\nPeux‑tu confirmer cette modification ?",
+      "outils": [
+        {
+          "nom": "proposer_modification",
+          "args": {
+            "action": "ajouter",
+            "auteur": "Agatha Christie",
+            "categorie": "livre",
+            "genre": "polar",
+            "statut": "a_lire",
+            "titre": "Le Crime de l'Orient-Express"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 4518,
+      "duree_s": 6.3,
+      "id": "T017",
+      "categorie": "ecriture",
+      "essai": 2,
+      "question": "Ajoute Le Crime de l'Orient-Express d'Agatha Christie à ma liste, c'est un polar que je veux lire.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "« Ils étaient dix » figure déjà dans ta liste, avec le statut **lu**.  \nSouhaites‑tu modifier son statut, ajouter une note, ou autre chose ?",
+      "outils": [
+        {
+          "nom": "proposer_modification",
+          "args": {
+            "action": "ajouter",
+            "titre": "Ils étaient dix"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 4460,
+      "duree_s": 16.3,
+      "id": "T018",
+      "categorie": "ecriture",
+      "essai": 1,
+      "question": "Ajoute Ils étaient dix à ma liste.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "« Ils étaient dix » figure déjà dans ta liste, avec le statut **lu**.  \nDonc je ne peux pas l’ajouter une nouvelle fois.  \n\nSi tu souhaites changer son statut (par exemple le remettre en « en cours »), modifier la note que tu lui as donnée, ou le supprimer, indique‑moi simplement ce que tu veux faire.",
+      "outils": [
+        {
+          "nom": "proposer_modification",
+          "args": {
+            "action": "ajouter",
+            "auteur": null,
+            "categorie": null,
+            "genre": null,
+            "note": null,
+            "statut": null,
+            "titre": "Ils étaient dix",
+            "titre_alternatif": null
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 4595,
+      "duree_s": 17.7,
+      "id": "T018",
+      "categorie": "ecriture",
+      "essai": 2,
+      "question": "Ajoute Ils étaient dix à ma liste.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    }
+  ]
+}

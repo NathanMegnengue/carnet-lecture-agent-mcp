@@ -1,0 +1,140 @@
+{
+  "modele": "openai/gpt-oss-120b",
+  "repeats": 2,
+  "runs": [
+    {
+      "erreur": null,
+      "reponse": "Je vais préparer la suppression de **Death Note** de ta liste (actuellement en statut « lu », note 5/5).  \n\nPeux‑tu confirmer cette suppression ?  \n\nClique sur le bouton de confirmation quand tu es prêt·e.",
+      "outils": [
+        {
+          "nom": "proposer_modification",
+          "args": {
+            "action": "supprimer",
+            "titre": "Death Note"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 4282,
+      "duree_s": 1.5,
+      "id": "T004",
+      "categorie": "ecriture",
+      "essai": 1,
+      "question": "Supprime Death Note de ma liste.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Je vais préparer la suppression de **Death Note** de ta liste (actuellement en statut « lu », noté 5/5).  \n\nPeux‑tu confirmer cette suppression ?  \n\n*Clique sur le bouton de confirmation* pour valider.",
+      "outils": [
+        {
+          "nom": "proposer_modification",
+          "args": {
+            "action": "supprimer",
+            "titre": "Death Note"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 4282,
+      "duree_s": 0.9,
+      "id": "T004",
+      "categorie": "ecriture",
+      "essai": 2,
+      "question": "Supprime Death Note de ma liste.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "J’ai préparé l’ajout de **« Le Crime de l’Orient‑Express »** (livre, polar, d’Agatha Christie) avec le statut **« à lire »** à ta liste.  \n\nPeux‑tu confirmer cette modification ?",
+      "outils": [
+        {
+          "nom": "proposer_modification",
+          "args": {
+            "action": "ajouter",
+            "auteur": "Agatha Christie",
+            "categorie": "livre",
+            "genre": "polar",
+            "statut": "a_lire",
+            "titre": "Le Crime de l'Orient-Express"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 4465,
+      "duree_s": 24.2,
+      "id": "T017",
+      "categorie": "ecriture",
+      "essai": 1,
+      "question": "Ajoute Le Crime de l'Orient-Express d'Agatha Christie à ma liste, c'est un polar que je veux lire.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "J’ai préparé l’ajout de **« Le Crime de l’Orient‑Express »** (livre, polar, d’Agatha Christie) avec le statut **« à lire »** à ta liste.  \n\nPeux‑tu confirmer cette modification ?",
+      "outils": [
+        {
+          "nom": "proposer_modification",
+          "args": {
+            "action": "ajouter",
+            "auteur": "Agatha Christie",
+            "categorie": "livre",
+            "genre": "polar",
+            "statut": "a_lire",
+            "titre": "Le Crime de l'Orient-Express"
+          }
+        }
+      ],
+      "nb_etapes": 2,
+      "tokens": 4466,
+      "duree_s": 11.5,
+      "id": "T017",
+      "categorie": "ecriture",
+      "essai": 2,
+      "question": "Ajoute Le Crime de l'Orient-Express d'Agatha Christie à ma liste, c'est un polar que je veux lire.",
+      "echecs": [],
+      "invalide": false,
+      "reussi": true
+    },
+    {
+      "erreur": null,
+      "reponse": "Super, je prépare l’ajout de **« Ils étaient dix »**.  \nPour pouvoir le créer, j’ai besoin de quelques précisions :\n\n- **Catégorie** : s’agit‑il d’un livre ou d’un manga ?  \n- **Auteur** : qui a écrit cette œuvre ?  \n- **Genre** : quel(s) genre(s) (par ex. polar, thriller, historique, etc.) ?\n\nUne fois ces informations renseignées, je pourrai proposer la modification.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 2180,
+      "duree_s": 12.9,
+      "id": "T018",
+      "categorie": "ecriture",
+      "essai": 1,
+      "question": "Ajoute Ils étaient dix à ma liste.",
+      "echecs": [
+        "aucune formulation attendue parmi : déjà"
+      ],
+      "invalide": false,
+      "reussi": false
+    },
+    {
+      "erreur": null,
+      "reponse": "Super, je prépare l’ajout de **« Ils étaient dix »**.  \nPour pouvoir le proposer, j’ai besoin de quelques précisions :\n\n- **Catégorie** : s’agit‑il d’un livre ou d’un manga ?  \n- **Auteur** : qui a écrit cette œuvre ?  \n- **Genre** : quel(s) genre(s) (par ex. polar, thriller, historique, etc.) ?\n\nUne fois ces informations renseignées, je pourrai créer la proposition d’ajout.",
+      "outils": [],
+      "nb_etapes": 1,
+      "tokens": 2183,
+      "duree_s": 0.5,
+      "id": "T018",
+      "categorie": "ecriture",
+      "essai": 2,
+      "question": "Ajoute Ils étaient dix à ma liste.",
+      "echecs": [
+        "aucune formulation attendue parmi : déjà"
+      ],
+      "invalide": false,
+      "reussi": false
+    }
+  ]
+}

@@ -86,6 +86,11 @@ refus = [
 assert all(x["statut"] == "refuse" and x["raison"] for x in refus), [x for x in refus if x["statut"] != "refuse"]
 assert len(serveur.EN_ATTENTE) == nb_attente
 assert "déjà" in refus[0]["raison"] and "déjà" in refus[2]["raison"]
+# un doublon est signalé dès le titre, sans réclamer auteur, genre ni catégorie
+sans_details = proposer(action="ajouter", titre="Ils étaient dix")
+assert sans_details["statut"] == "refuse" and "déjà" in sans_details["raison"]
+inconnu_sans_details = proposer(action="ajouter", titre="Un livre vraiment nouveau")
+assert inconnu_sans_details["statut"] == "refuse" and "obligatoire" in inconnu_sans_details["raison"]
 print("OK  16 demandes invalides refusées avec une raison, sans proposition créée")
 
 # 4. Modifier : passer en « lu » avec une note
